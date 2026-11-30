@@ -112,9 +112,6 @@
         show(0);
         startAutoPlay();
 
-        console.log(
-            "Portfolio carousel initialized with autoplay."
-        );
     }
 
     if (document.readyState === "loading") {

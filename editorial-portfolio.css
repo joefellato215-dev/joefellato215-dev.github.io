@@ -1,0 +1,1519 @@
+/* =========================================================
+   JOEFEL LATO — EDITORIAL PORTFOLIO V1
+   Visual layer only.
+   Existing content, links and JavaScript preserved.
+   ========================================================= */
+
+:root {
+  --editorial-ink: #302923;
+  --editorial-muted: #756b61;
+  --editorial-paper: #f4efe7;
+  --editorial-paper-2: #ebe3d8;
+  --editorial-dark: #211b17;
+  --editorial-dark-2: #2b231e;
+  --editorial-line: rgba(48, 41, 35, .18);
+  --editorial-light-line: rgba(244, 239, 231, .16);
+  --editorial-accent: #a98261;
+  --editorial-accent-light: #c5a384;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  background: var(--editorial-paper);
+}
+
+body {
+  margin: 0;
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--editorial-ink);
+  color: var(--editorial-paper);
+}
+
+/* Navigation */
+body > header,
+header.sticky {
+  background: rgba(244, 239, 231, .94) !important;
+  border-color: var(--editorial-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px);
+}
+
+header nav {
+  min-height: 72px;
+}
+
+header nav a {
+  color: var(--editorial-ink) !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+header nav a:hover {
+  color: var(--editorial-accent) !important;
+}
+
+header nav a[href="#home"] {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Main section rhythm */
+main > section {
+  border-color: var(--editorial-line) !important;
+}
+
+main > section + section::before {
+  background: var(--editorial-line) !important;
+}
+
+/* Hero */
+#home {
+  background: var(--editorial-dark) !important;
+  color: var(--editorial-paper) !important;
+}
+
+#home > div:first-child {
+  min-height: min(760px, 82vh);
+  height: auto;
+  background: var(--editorial-dark);
+}
+
+#home h1 {
+  max-width: 760px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.6rem, 9vw, 8rem) !important;
+  font-weight: 500 !important;
+  line-height: .88 !important;
+  letter-spacing: -.055em !important;
+  color: var(--editorial-paper) !important;
+}
+
+#home h1 span {
+  color: var(--editorial-accent-light) !important;
+}
+
+#home p {
+  color: rgba(244, 239, 231, .66) !important;
+}
+
+#home > div:first-child > div:first-of-type {
+  opacity: .96;
+}
+
+#home .absolute.right-\[18\%\] {
+  display: none;
+}
+
+#home a {
+  border-radius: 999px !important;
+  font-size: .72rem !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+#home a:first-of-type {
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+}
+
+#home a:first-of-type:hover {
+  background: white !important;
+}
+
+#home a:last-of-type {
+  border-color: rgba(244, 239, 231, .5) !important;
+  color: var(--editorial-paper) !important;
+}
+
+#home a:last-of-type:hover {
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+}
+
+/* Hero image */
+#home > div:first-child > div:first-child {
+  width: 54%;
+}
+
+#home > div:first-child > div:first-child img {
+  opacity: .7 !important;
+  filter: saturate(.72) contrast(1.04);
+}
+
+#home > div:first-child > div:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--editorial-dark) 0%, rgba(33,27,23,.68) 30%, rgba(33,27,23,.08) 75%),
+    linear-gradient(0deg, rgba(33,27,23,.7), transparent 45%);
+}
+
+/* About inside hero */
+#home > div:nth-child(2) {
+  background: var(--editorial-dark-2) !important;
+  border-color: var(--editorial-light-line) !important;
+}
+
+#home > div:nth-child(2) span,
+#home > div:nth-child(2) .text-amber-400 {
+  color: var(--editorial-accent-light) !important;
+}
+
+#home > div:nth-child(2) h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+/* General editorial section headings */
+main section h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+}
+
+main section h3 {
+  letter-spacing: -.015em;
+}
+
+main section > div > div > p:first-child {
+  color: var(--editorial-accent) !important;
+  letter-spacing: .18em;
+}
+
+/* About */
+#about {
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+}
+
+#about h2,
+#about h3,
+#about p,
+#about span {
+  color: inherit;
+}
+
+#about .bg-white,
+#about [class*="bg-white"] {
+  background: transparent !important;
+}
+
+#about-photo-carousel {
+  border: 1px solid var(--editorial-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#about-photo-carousel button {
+  border-radius: 999px !important;
+  background: rgba(33, 27, 23, .78) !important;
+}
+
+#about a {
+  border-radius: 999px !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .7rem;
+}
+
+/* Philosophy / editorial quote sections */
+#philosophy,
+#civic-perspective {
+  background: var(--editorial-paper-2) !important;
+  color: var(--editorial-ink) !important;
+}
+
+#philosophy h2,
+#civic-perspective h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(2rem, 5vw, 4rem) !important;
+}
+
+/* Skills */
+#skills {
+  background: var(--editorial-dark) !important;
+  color: var(--editorial-paper) !important;
+}
+
+#skills h2,
+#skills h3 {
+  color: var(--editorial-paper) !important;
+}
+
+#skills p,
+#skills span {
+  color: rgba(244, 239, 231, .66);
+}
+
+#skills .skill-pill {
+  border: 1px solid var(--editorial-light-line) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--editorial-paper) !important;
+  padding: .5rem .8rem !important;
+  font-size: .68rem !important;
+  letter-spacing: .08em;
+}
+
+#skills .skill-pill:hover {
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+  transform: none;
+}
+
+/* Services / process / credibility */
+#services,
+#process,
+#credibility {
+  background: var(--editorial-paper) !important;
+  color: var(--editorial-ink) !important;
+}
+
+#services article,
+#process article,
+#credibility article {
+  border-color: var(--editorial-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Projects */
+#projects {
+  background: var(--editorial-paper-2) !important;
+  color: var(--editorial-ink) !important;
+}
+
+#projects article {
+  border: 1px solid var(--editorial-line) !important;
+  border-radius: 0 !important;
+  background: var(--editorial-paper) !important;
+  box-shadow: none !important;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+#projects article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(48, 41, 35, .10) !important;
+}
+
+#projects article h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em !important;
+}
+
+#projects article p {
+  color: var(--editorial-muted) !important;
+}
+
+#projects .project-tech {
+  border: 1px solid var(--editorial-line) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--editorial-muted) !important;
+  font-size: .65rem !important;
+  letter-spacing: .06em;
+}
+
+#projects article a {
+  border-radius: 999px !important;
+}
+
+#projects article.lg\:col-span-2 > div:first-child {
+  background: var(--editorial-dark) !important;
+}
+
+#projects article.lg\:col-span-2 > div:first-child > div:first-child {
+  background: linear-gradient(135deg, #352a23, #17120f) !important;
+}
+
+#projects article.lg\:col-span-2 > div:first-child::after {
+  opacity: .15 !important;
+}
+
+/* Contact */
+#contact {
+  background: var(--editorial-dark) !important;
+  color: var(--editorial-paper) !important;
+}
+
+#contact h2,
+#contact h3 {
+  color: var(--editorial-paper) !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+}
+
+#contact p {
+  color: rgba(244, 239, 231, .66) !important;
+}
+
+#contact a {
+  border-radius: 999px !important;
+}
+
+#contact .contact-cta {
+  border-color: var(--editorial-light-line) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Footer */
+footer {
+  background: var(--editorial-dark) !important;
+  color: rgba(244, 239, 231, .55) !important;
+  border-color: var(--editorial-light-line) !important;
+}
+
+footer a {
+  color: var(--editorial-paper) !important;
+}
+
+/* Remove excessive modern card effects */
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #home > div:first-child {
+    min-height: 680px;
+  }
+
+  #home > div:first-child > div:first-child {
+    width: 100%;
+    height: 100%;
+    opacity: .8;
+  }
+
+  #home > div:first-child > div:first-child::after {
+    background:
+      linear-gradient(180deg, rgba(33,27,23,.35), rgba(33,27,23,.88) 72%),
+      linear-gradient(90deg, rgba(33,27,23,.35), rgba(33,27,23,.1));
+  }
+
+  #home > div:first-child > div:nth-child(3) {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  #home h1 {
+    font-size: clamp(3.2rem, 14vw, 6rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  header nav {
+    min-height: 64px;
+  }
+
+  #home > div:first-child {
+    min-height: 620px;
+  }
+
+  #home > div:first-child > div:nth-child(3) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  #home h1 {
+    font-size: clamp(3rem, 15vw, 4.8rem) !important;
+  }
+
+  #home p {
+    font-size: .78rem !important;
+    line-height: 1.7 !important;
+  }
+
+  #projects article {
+    border-radius: 0 !important;
+  }
+
+  main > section {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   PHASE 2.4 — EDITORIAL CONTRAST CORRECTION
+   Override legacy Tailwind text colors inside light sections.
+   ========================================================= */
+
+/* Light editorial sections must use dark editorial ink */
+#about,
+#philosophy,
+#civic-perspective,
+#services,
+#process,
+#credibility,
+#projects {
+  color: var(--editorial-ink) !important;
+}
+
+#about h1,
+#about h2,
+#about h3,
+#about h4,
+#about p,
+#about li,
+#about span,
+#about strong,
+#about small,
+
+#philosophy h1,
+#philosophy h2,
+#philosophy h3,
+#philosophy h4,
+#philosophy p,
+#philosophy li,
+#philosophy span,
+#philosophy strong,
+#philosophy small,
+
+#civic-perspective h1,
+#civic-perspective h2,
+#civic-perspective h3,
+#civic-perspective h4,
+#civic-perspective p,
+#civic-perspective li,
+#civic-perspective span,
+#civic-perspective strong,
+#civic-perspective small,
+
+#services h1,
+#services h2,
+#services h3,
+#services h4,
+#services p,
+#services li,
+#services span,
+#services strong,
+#services small,
+
+#process h1,
+#process h2,
+#process h3,
+#process h4,
+#process p,
+#process li,
+#process span,
+#process strong,
+#process small,
+
+#credibility h1,
+#credibility h2,
+#credibility h3,
+#credibility h4,
+#credibility p,
+#credibility li,
+#credibility span,
+#credibility strong,
+#credibility small,
+
+#projects h1,
+#projects h2,
+#projects h3,
+#projects h4,
+#projects p,
+#projects li,
+#projects span,
+#projects strong,
+#projects small {
+  color: var(--editorial-ink) !important;
+}
+
+/* Muted editorial body copy */
+#about p,
+#philosophy p,
+#civic-perspective p,
+#services p,
+#process p,
+#credibility p,
+#projects p {
+  color: var(--editorial-muted) !important;
+}
+
+/* Section eyebrow labels */
+#about > div > div > p:first-child,
+#philosophy > div > div > p:first-child,
+#civic-perspective > div > div > p:first-child,
+#services > div > div > p:first-child,
+#process > div > div > p:first-child,
+#credibility > div > div > p:first-child,
+#projects > div > div > p:first-child {
+  color: var(--editorial-accent) !important;
+}
+
+/* Skills: dark section + deliberately light cards */
+#skills article,
+#skills .skill-card,
+#skills [class*="rounded"] {
+  color: var(--editorial-ink) !important;
+}
+
+#skills article h3,
+#skills article h4,
+#skills article p,
+#skills article span,
+#skills article li,
+#skills article strong {
+  color: var(--editorial-ink) !important;
+}
+
+#skills article p {
+  color: var(--editorial-muted) !important;
+}
+
+/* Preserve the dark skills section itself */
+#skills > div > p,
+#skills > div > h2,
+#skills > div > h3 {
+  color: var(--editorial-paper) !important;
+}
+
+/* Light project cards */
+#projects article h3,
+#projects article h4,
+#projects article strong,
+#projects article span {
+  color: var(--editorial-ink) !important;
+}
+
+#projects article p {
+  color: var(--editorial-muted) !important;
+}
+
+/* Keep technology pills readable */
+#projects .project-tech,
+#projects article [class*="rounded-full"] {
+  color: var(--editorial-muted) !important;
+}
+
+/* Avoid accidental white-on-cream inherited from legacy classes */
+#about .text-white,
+#philosophy .text-white,
+#civic-perspective .text-white,
+#services .text-white,
+#process .text-white,
+#credibility .text-white,
+#projects .text-white {
+  color: var(--editorial-ink) !important;
+}
+
+#about .text-gray-300,
+#about .text-gray-400,
+#philosophy .text-gray-300,
+#philosophy .text-gray-400,
+#civic-perspective .text-gray-300,
+#civic-perspective .text-gray-400,
+#services .text-gray-300,
+#services .text-gray-400,
+#process .text-gray-300,
+#process .text-gray-400,
+#credibility .text-gray-300,
+#credibility .text-gray-400,
+#projects .text-gray-300,
+#projects .text-gray-400 {
+  color: var(--editorial-muted) !important;
+}
+
+/* Mobile readability */
+@media (max-width: 640px) {
+  #about p,
+  #philosophy p,
+  #civic-perspective p,
+  #services p,
+  #process p,
+  #credibility p,
+  #projects p {
+    line-height: 1.7 !important;
+  }
+
+  #skills article {
+    background: var(--editorial-paper) !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.5 — EDITORIAL LAYOUT + CARD REFINEMENT
+   Refine hierarchy without changing content or behavior.
+   ========================================================= */
+
+/* Global editorial rhythm */
+main > section {
+  position: relative;
+}
+
+main > section:not(#home) {
+  scroll-margin-top: 80px;
+}
+
+/* Keep major headings controlled and editorial */
+main section h2 {
+  max-width: 900px;
+}
+
+main section h3 {
+  font-weight: 600 !important;
+}
+
+/* ---------------------------------------------------------
+   ABOUT
+   --------------------------------------------------------- */
+
+#about {
+  padding-top: clamp(4.5rem, 9vw, 8rem) !important;
+  padding-bottom: clamp(4.5rem, 9vw, 8rem) !important;
+}
+
+#about-photo-carousel {
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------
+   PHILOSOPHY / CIVIC PERSPECTIVE
+   --------------------------------------------------------- */
+
+#philosophy,
+#civic-perspective {
+  padding-top: clamp(4rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(4rem, 8vw, 7rem) !important;
+}
+
+#philosophy blockquote,
+#civic-perspective blockquote {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.025em;
+}
+
+/* ---------------------------------------------------------
+   SKILLS
+   --------------------------------------------------------- */
+
+#skills {
+  padding-top: clamp(4.5rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(4.5rem, 8vw, 7rem) !important;
+}
+
+#skills article {
+  border: 1px solid rgba(48, 41, 35, .14) !important;
+  border-radius: 0 !important;
+  background: var(--editorial-paper) !important;
+  box-shadow: none !important;
+  transition: transform .3s ease, border-color .3s ease !important;
+}
+
+#skills article:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(48, 41, 35, .30) !important;
+  box-shadow: none !important;
+}
+
+/* Skill numbers */
+#skills article > *:first-child {
+  letter-spacing: .16em;
+}
+
+/* ---------------------------------------------------------
+   SERVICES / PROCESS / CREDIBILITY
+   --------------------------------------------------------- */
+
+#services,
+#process,
+#credibility {
+  padding-top: clamp(4.5rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(4.5rem, 8vw, 7rem) !important;
+}
+
+#services article,
+#process article,
+#credibility article {
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Give editorial cards clear separation without shadows */
+#services article + article,
+#process article + article,
+#credibility article + article {
+  border-top: 1px solid var(--editorial-line) !important;
+}
+
+/* ---------------------------------------------------------
+   PROJECTS
+   --------------------------------------------------------- */
+
+#projects {
+  padding-top: clamp(4.5rem, 8vw, 7rem) !important;
+  padding-bottom: clamp(4.5rem, 8vw, 7rem) !important;
+}
+
+#projects article {
+  overflow: hidden;
+}
+
+#projects article img {
+  display: block;
+  width: 100%;
+  transition: transform .45s ease;
+}
+
+#projects article:hover img {
+  transform: scale(1.025);
+}
+
+/* Project content becomes more editorial */
+#projects article > div:last-child {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+#projects article h3 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem) !important;
+}
+
+/* Keep project metadata understated */
+#projects article .project-tech {
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------
+   CONTACT
+   --------------------------------------------------------- */
+
+#contact {
+  padding-top: clamp(5rem, 10vw, 9rem) !important;
+  padding-bottom: clamp(5rem, 10vw, 9rem) !important;
+}
+
+#contact h2 {
+  max-width: 850px;
+  font-size: clamp(3rem, 8vw, 7rem) !important;
+  line-height: .92 !important;
+}
+
+/* ---------------------------------------------------------
+   MOBILE REFINEMENT
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+  main > section:not(#home) {
+    scroll-margin-top: 68px;
+  }
+
+  #about,
+  #philosophy,
+  #civic-perspective,
+  #skills,
+  #services,
+  #process,
+  #credibility,
+  #projects {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  #skills article {
+    min-height: 0 !important;
+  }
+
+  #projects article > div:last-child {
+    padding: 1.25rem !important;
+  }
+
+  #contact {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  #contact h2 {
+    font-size: clamp(3rem, 15vw, 5rem) !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #projects article img,
+  #skills article {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.7 — FINAL EDITORIAL POLISH
+   Restrained, professional, responsive
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   GLOBAL EDITORIAL RHYTHM
+   --------------------------------------------------------- */
+
+main > section {
+  position: relative;
+}
+
+main > section:not(#home)::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--editorial-line);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+main > section > .max-w-7xl,
+main > section > .max-w-6xl,
+main > section > .max-w-5xl {
+  position: relative;
+}
+
+/* ---------------------------------------------------------
+   NAVIGATION — QUIET / PREMIUM
+   --------------------------------------------------------- */
+
+nav {
+  letter-spacing: .01em;
+}
+
+nav a {
+  transition:
+    color .2s ease,
+    opacity .2s ease !important;
+}
+
+nav a:hover {
+  opacity: .68;
+}
+
+/* ---------------------------------------------------------
+   EDITORIAL HEADINGS
+   --------------------------------------------------------- */
+
+#about h2,
+#philosophy h2,
+#civic-perspective h2,
+#skills h2,
+#services h2,
+#process h2,
+#credibility h2,
+#projects h2,
+#contact h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.035em !important;
+}
+
+#about h2,
+#philosophy h2,
+#civic-perspective h2,
+#skills h2,
+#services h2,
+#process h2,
+#credibility h2,
+#projects h2 {
+  line-height: .98 !important;
+}
+
+/* Small editorial labels */
+#about .text-xs,
+#philosophy .text-xs,
+#civic-perspective .text-xs,
+#skills .text-xs,
+#services .text-xs,
+#process .text-xs,
+#credibility .text-xs,
+#projects .text-xs {
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   ABOUT — IMAGE / TEXT BALANCE
+   --------------------------------------------------------- */
+
+#about img {
+  display: block;
+}
+
+#about p {
+  max-width: 62ch;
+}
+
+#about .grid {
+  align-items: center;
+}
+
+/* ---------------------------------------------------------
+   PHILOSOPHY / CIVIC — LONG-FORM READING
+   --------------------------------------------------------- */
+
+#philosophy p,
+#civic-perspective p {
+  max-width: 68ch;
+}
+
+#philosophy blockquote,
+#civic-perspective blockquote {
+  max-width: 18ch;
+  line-height: 1.04 !important;
+}
+
+/* ---------------------------------------------------------
+   SKILLS — REMOVE "CARD GRID" FEEL
+   --------------------------------------------------------- */
+
+#skills article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 190px;
+}
+
+#skills article h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.02em;
+}
+
+#skills article p {
+  max-width: 30ch;
+}
+
+/* ---------------------------------------------------------
+   SERVICES / PROCESS / CREDIBILITY
+   --------------------------------------------------------- */
+
+#services article,
+#process article,
+#credibility article {
+  min-height: 0;
+}
+
+#services article h3,
+#process article h3,
+#credibility article h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.018em;
+}
+
+#services article p,
+#process article p,
+#credibility article p {
+  max-width: 58ch;
+}
+
+/* ---------------------------------------------------------
+   PROJECTS — EDITORIAL CASE-STUDY RHYTHM
+   --------------------------------------------------------- */
+
+#projects {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 98%,
+      rgba(48, 41, 35, .06) 100%
+    );
+}
+
+#projects article {
+  border: 1px solid var(--editorial-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#projects article h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.025em;
+}
+
+#projects article p {
+  max-width: 60ch;
+}
+
+#projects article a {
+  transition:
+    opacity .2s ease,
+    transform .2s ease !important;
+}
+
+#projects article a:hover {
+  opacity: .72;
+}
+
+/* ---------------------------------------------------------
+   CONTACT — STRONG FINISH
+   --------------------------------------------------------- */
+
+#contact p {
+  max-width: 58ch;
+}
+
+#contact a {
+  transition: opacity .2s ease !important;
+}
+
+#contact a:hover {
+  opacity: .7;
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+
+footer {
+  border-top: 1px solid var(--editorial-light-line);
+}
+
+footer a {
+  transition: opacity .2s ease !important;
+}
+
+footer a:hover {
+  opacity: .65;
+}
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  main > section:not(#home)::before {
+    margin-bottom: 2.25rem;
+  }
+
+  #skills article {
+    min-height: 165px;
+  }
+
+  #philosophy blockquote,
+  #civic-perspective blockquote {
+    max-width: 24ch;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  main > section:not(#home)::before {
+    margin-bottom: 1.5rem;
+  }
+
+  #about h2,
+  #philosophy h2,
+  #civic-perspective h2,
+  #skills h2,
+  #services h2,
+  #process h2,
+  #credibility h2,
+  #projects h2 {
+    line-height: 1.02 !important;
+  }
+
+  #skills article {
+    min-height: 145px;
+  }
+
+  #philosophy blockquote,
+  #civic-perspective blockquote {
+    max-width: none;
+    line-height: 1.08 !important;
+  }
+
+  #projects article img {
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  nav a,
+  #projects article a,
+  #contact a,
+  footer a {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.7.2 — MOBILE HERO RESPONSIVE FIX
+   Prevent editorial typography from exceeding viewport
+   ========================================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#home {
+  overflow: hidden !important;
+}
+
+#home h1 {
+  max-width: 100% !important;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#home p {
+  max-width: 62ch;
+}
+
+@media (max-width: 640px) {
+
+  #home {
+    overflow: hidden !important;
+  }
+
+  #home h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(3.4rem, 16vw, 5.5rem) !important;
+    line-height: .88 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  #home p {
+    width: 100% !important;
+    max-width: 34rem !important;
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+  }
+
+  #home .max-w-7xl,
+  #home .max-w-6xl,
+  #home .max-w-5xl {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #home a {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  #home h1 {
+    font-size: clamp(3rem, 15.5vw, 4.5rem) !important;
+  }
+
+  #home p {
+    font-size: .96rem !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.7.4 — BOOKS EDITORIAL HERO BACKGROUND
+   Professional study / developer identity treatment
+   ========================================================= */
+
+#home {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--editorial-dark) !important;
+  overflow: hidden !important;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(33, 27, 23, .96) 0%,
+      rgba(33, 27, 23, .84) 42%,
+      rgba(33, 27, 23, .58) 72%,
+      rgba(33, 27, 23, .72) 100%
+    ),
+    url("images/portfolio-books-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .92;
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(33, 27, 23, .20),
+      rgba(33, 27, 23, .52)
+    );
+  pointer-events: none;
+}
+
+#home > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  #home::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(33, 27, 23, .94) 0%,
+        rgba(33, 27, 23, .82) 48%,
+        rgba(33, 27, 23, .90) 100%
+      ),
+      url("images/portfolio-books-background.jpg");
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home::before,
+  #home::after {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.7.5 — BOOKS & PERSPECTIVE
+   ========================================================= */
+
+#books {
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  padding-top: clamp(5rem, 9vw, 8rem) !important;
+  padding-bottom: clamp(5rem, 9vw, 8rem) !important;
+  overflow: hidden;
+}
+
+.editorial-books-grid {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.editorial-books-copy {
+  max-width: 520px;
+}
+
+.editorial-books-label {
+  margin: 0 0 1.5rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+}
+
+.editorial-books-copy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(3rem, 6vw, 6rem) !important;
+  font-weight: 400 !important;
+  line-height: .92 !important;
+  letter-spacing: -.04em !important;
+  color: var(--editorial-ink) !important;
+}
+
+.editorial-books-intro {
+  margin: 2rem 0 0;
+  max-width: 48ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.editorial-books-detail {
+  margin: 1.25rem 0 0;
+  max-width: 52ch;
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--editorial-muted);
+}
+
+.editorial-books-image {
+  margin: 0;
+}
+
+.editorial-books-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.08 / 1;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--editorial-line);
+}
+
+.editorial-books-image figcaption {
+  margin-top: .8rem;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+}
+
+@media (max-width: 900px) {
+  .editorial-books-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .editorial-books-copy {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 640px) {
+  #books {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .editorial-books-grid {
+    width: min(100% - 2rem, 680px);
+    gap: 2.5rem;
+  }
+
+  .editorial-books-copy h2 {
+    font-size: clamp(3rem, 14vw, 4.8rem) !important;
+  }
+
+  .editorial-books-intro {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .editorial-books-image img {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+
+/* =========================================================
+   PHASE 2.7.8 — BOOKS SECTION FINAL VISUAL POLISH
+   ========================================================= */
+
+#books {
+  position: relative;
+}
+
+.editorial-books-grid {
+  align-items: start;
+}
+
+.editorial-books-copy {
+  padding-top: clamp(.5rem, 2vw, 2rem);
+}
+
+.editorial-books-image {
+  width: 100%;
+}
+
+.editorial-books-image img {
+  width: 100%;
+  aspect-ratio: 1214 / 1296;
+  object-fit: cover;
+  object-position: center center;
+  border: 1px solid rgba(48, 41, 35, .16);
+}
+
+.editorial-books-image figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .editorial-books-copy {
+    padding-top: 0;
+  }
+
+  .editorial-books-image {
+    width: 100%;
+  }
+
+  .editorial-books-image img {
+    aspect-ratio: 1214 / 1296;
+  }
+}
+
+@media (max-width: 640px) {
+  .editorial-books-grid {
+    width: min(100% - 2rem, 680px);
+  }
+
+  .editorial-books-image img {
+    aspect-ratio: 1214 / 1296;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .editorial-books-image figcaption {
+    display: block;
+    line-height: 1.5;
+  }
+}
+
