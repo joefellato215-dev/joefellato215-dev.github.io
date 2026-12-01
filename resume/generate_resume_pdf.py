@@ -1,531 +1,614 @@
 from pathlib import Path
+from textwrap import wrap
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import mm
-from reportlab.platypus import (
-    Image,
-    KeepInFrame,
-    Paragraph,
-    SimpleDocTemplate,
-    Spacer,
-    Table,
-    TableStyle,
-)
+from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfgen import canvas
+from reportlab.lib.utils import ImageReader
 
 
-# =========================================================
-# FILES
-# =========================================================
+ROOT = Path(__file__).resolve().parent
 
-OUTPUT = "Joefel-Mal-ang-Lato-Resume.pdf"
-PHOTO = Path("profile-photo.jpg")
-
-
-# =========================================================
-# PAGE
-# =========================================================
+OUTPUT = ROOT / "Joefel-Mal-ang-Lato-Resume.pdf"
+PHOTO = ROOT / "profile-photo.jpg"
 
 PAGE_W, PAGE_H = A4
 
-doc = SimpleDocTemplate(
-    OUTPUT,
-    pagesize=A4,
-    rightMargin=10 * mm,
-    leftMargin=10 * mm,
-    topMargin=9 * mm,
-    bottomMargin=9 * mm,
-)
+# ---------------------------------------------------------
+# Palette
+# ---------------------------------------------------------
+
+CREAM = colors.HexColor("#F8F4EE")
+DARK = colors.HexColor("#1B0D08")
+ORANGE = colors.HexColor("#F39A3D")
+TEXT = colors.HexColor("#241812")
+MUTED = colors.HexColor("#6F6259")
+WHITE = colors.HexColor("#FFFDFC")
+SIDEBAR_TEXT = colors.HexColor("#F8F4EE")
+SIDEBAR_MUTED = colors.HexColor("#CFC2B9")
+RULE = colors.HexColor("#D9CEC4")
+
+# ---------------------------------------------------------
+# Layout
+# ---------------------------------------------------------
+
+LEFT = 40
+RIGHT = 40
+TOP = 34
+BOTTOM = 34
+
+HEADER_H = 145
+
+BODY_TOP = PAGE_H - TOP - HEADER_H
+BODY_BOTTOM = BOTTOM
+
+CONTENT_W = PAGE_W - LEFT - RIGHT
+
+MAIN_W = CONTENT_W * 0.55
+SIDE_W = CONTENT_W - MAIN_W
+
+MAIN_X = LEFT
+SIDE_X = LEFT + MAIN_W
+
+MAIN_PAD = 22
+SIDE_PAD = 20
+
+MAIN_TEXT_X = MAIN_X + MAIN_PAD
+SIDE_TEXT_X = SIDE_X + SIDE_PAD
+
+MAIN_TEXT_W = MAIN_W - (MAIN_PAD * 2)
+SIDE_TEXT_W = SIDE_W - (SIDE_PAD * 2)
 
 
-# =========================================================
-# PROFESSIONAL PALETTE
-# =========================================================
+# ---------------------------------------------------------
+# Text helpers
+# ---------------------------------------------------------
 
-INK = colors.HexColor("#25211e")
-MUTED = colors.HexColor("#625b55")
-SOFT = colors.HexColor("#8a8179")
-PAPER = colors.HexColor("#fbfaf7")
-PANEL = colors.HexColor("#eee9e1")
-LINE = colors.HexColor("#d7cec3")
-ACCENT = colors.HexColor("#80664f")
-ACCENT_DARK = colors.HexColor("#604b39")
-WHITE = colors.white
+def draw_text(c, text, x, y, font="Helvetica", size=9, color=TEXT):
+    c.setFont(font, size)
+    c.setFillColor(color)
+    c.drawString(x, y, text)
 
 
-# =========================================================
-# STYLES
-# =========================================================
-
-styles = getSampleStyleSheet()
-
-
-NAME = ParagraphStyle(
-    "CVName",
-    parent=styles["Normal"],
-    fontName="Times-Bold",
-    fontSize=28,
-    leading=29,
-    textColor=INK,
-    spaceAfter=2,
-)
-
-ROLE = ParagraphStyle(
-    "CVRole",
-    parent=styles["Normal"],
-    fontName="Helvetica-Bold",
-    fontSize=8.5,
-    leading=10.5,
-    textColor=ACCENT_DARK,
-    spaceAfter=5,
-)
-
-CONTACT = ParagraphStyle(
-    "CVContact",
-    parent=styles["Normal"],
-    fontName="Helvetica",
-    fontSize=7.4,
-    leading=9.5,
-    textColor=MUTED,
-)
-
-SECTION = ParagraphStyle(
-    "CVSection",
-    parent=styles["Normal"],
-    fontName="Helvetica-Bold",
-    fontSize=8.2,
-    leading=10,
-    textColor=ACCENT_DARK,
-    spaceBefore=0,
-    spaceAfter=4,
-)
-
-BODY = ParagraphStyle(
-    "CVBody",
-    parent=styles["Normal"],
-    fontName="Helvetica",
-    fontSize=8.25,
-    leading=11.2,
-    textColor=MUTED,
-    spaceAfter=4,
-)
-
-PROJECT_TITLE = ParagraphStyle(
-    "CVProjectTitle",
-    parent=styles["Normal"],
-    fontName="Helvetica-Bold",
-    fontSize=9.4,
-    leading=11,
-    textColor=INK,
-    spaceAfter=1.5,
-)
-
-PROJECT_ROLE = ParagraphStyle(
-    "CVProjectRole",
-    parent=styles["Normal"],
-    fontName="Helvetica-Bold",
-    fontSize=7.2,
-    leading=9,
-    textColor=ACCENT_DARK,
-    spaceAfter=2,
-)
-
-SIDEBAR_HEADING = ParagraphStyle(
-    "CVSidebarHeading",
-    parent=styles["Normal"],
-    fontName="Helvetica-Bold",
-    fontSize=7.8,
-    leading=9.5,
-    textColor=ACCENT_DARK,
-    spaceAfter=4,
-)
-
-SIDEBAR_BODY = ParagraphStyle(
-    "CVSidebarBody",
-    parent=styles["Normal"],
-    fontName="Helvetica",
-    fontSize=7.15,
-    leading=9.3,
-    textColor=MUTED,
-    spaceAfter=2,
-)
-
-SIDEBAR_BOLD = ParagraphStyle(
-    "CVSidebarBold",
-    parent=SIDEBAR_BODY,
-    fontName="Helvetica-Bold",
-    textColor=INK,
-)
-
-SMALL = ParagraphStyle(
-    "CVSmall",
-    parent=styles["Normal"],
-    fontName="Helvetica",
-    fontSize=6.8,
-    leading=8.5,
-    textColor=SOFT,
-)
+def draw_right(c, text, x, y, font="Helvetica", size=9, color=TEXT):
+    c.setFont(font, size)
+    c.setFillColor(color)
+    c.drawRightString(x, y, text)
 
 
-# =========================================================
-# HELPERS
-# =========================================================
+def wrap_text(text, font, size, width):
+    words = text.split()
+    lines = []
+    current = ""
 
-def P(text, style=BODY):
-    return Paragraph(text, style)
+    for word in words:
+        candidate = word if not current else current + " " + word
+
+        if stringWidth(candidate, font, size) <= width:
+            current = candidate
+        else:
+            if current:
+                lines.append(current)
+            current = word
+
+    if current:
+        lines.append(current)
+
+    return lines
 
 
-def horizontal_rule(width, color=LINE, thickness=0.35):
-    return Table(
-        [[""]],
-        colWidths=[width],
-        rowHeights=[thickness],
-        style=TableStyle(
+def paragraph(c, text, x, y, width, font="Helvetica", size=8.25,
+              leading=10.8, color=TEXT):
+    lines = wrap_text(text, font, size, width)
+
+    c.setFont(font, size)
+    c.setFillColor(color)
+
+    for line in lines:
+        c.drawString(x, y, line)
+        y -= leading
+
+    return y
+
+
+def bullet(c, text, x, y, width, size=7.65, leading=9.6):
+    bullet_x = x
+    text_x = x + 9
+    text_w = width - 9
+
+    c.setFillColor(ORANGE)
+    c.circle(bullet_x + 2.3, y + 2.2, 2.0, fill=1, stroke=0)
+
+    lines = wrap_text(text, "Helvetica", size, text_w)
+
+    c.setFillColor(TEXT)
+    c.setFont("Helvetica", size)
+
+    for i, line in enumerate(lines):
+        c.drawString(text_x, y, line)
+        y -= leading
+
+    return y
+
+
+def sidebar_paragraph(c, text, x, y, width, font="Helvetica",
+                      size=8.0, leading=10.4, color=SIDEBAR_TEXT):
+    return paragraph(
+        c,
+        text,
+        x,
+        y,
+        width,
+        font=font,
+        size=size,
+        leading=leading,
+        color=color,
+    )
+
+
+def section_heading(c, title, x, y, width, dark=False):
+    heading_color = SIDEBAR_TEXT if dark else TEXT
+
+    c.setFont("Helvetica-Bold", 10.5)
+    c.setFillColor(heading_color)
+    c.drawString(x, y, title.upper())
+
+    rule_y = y - 7
+
+    c.setStrokeColor(ORANGE)
+    c.setLineWidth(2)
+    c.line(x, rule_y, x + min(42, width), rule_y)
+
+    return rule_y - 17
+
+
+# ---------------------------------------------------------
+# Header
+# ---------------------------------------------------------
+
+def draw_header(c):
+    header_y = PAGE_H - TOP - HEADER_H
+
+    # Cream left header.
+    c.setFillColor(CREAM)
+    c.rect(0, header_y, MAIN_X + MAIN_W, HEADER_H, fill=1, stroke=0)
+
+    # Dark right header.
+    c.setFillColor(DARK)
+    c.rect(SIDE_X, header_y, SIDE_W, HEADER_H, fill=1, stroke=0)
+
+    # Name.
+    name_x = MAIN_TEXT_X
+    name_y = PAGE_H - TOP - 53
+
+    c.setFillColor(TEXT)
+    c.setFont("Helvetica-Bold", 24)
+    c.drawString(name_x, name_y, "JOEFEL MAL-ANG")
+
+    c.setFont("Helvetica-Bold", 24)
+    c.drawString(name_x, name_y - 28, "LATO")
+
+    c.setFillColor(ORANGE)
+    c.setFont("Helvetica-Bold", 9.5)
+    c.drawString(name_x, name_y - 52, "PROGRAMMER / WEB DEVELOPER")
+
+    # Small orange rule under role.
+    c.setStrokeColor(ORANGE)
+    c.setLineWidth(2.2)
+    c.line(name_x, name_y - 62, name_x + 58, name_y - 62)
+
+    # Profile photo.
+    if PHOTO.exists():
+        photo_size = 94
+        photo_x = SIDE_X + (SIDE_W - photo_size) / 2
+        photo_y = header_y + (HEADER_H - photo_size) / 2 + 3
+
+        try:
+            c.saveState()
+
+            path = c.beginPath()
+            path.circle(
+                photo_x + photo_size / 2,
+                photo_y + photo_size / 2,
+                photo_size / 2,
+            )
+            c.clipPath(path, stroke=0, fill=0)
+
+            c.drawImage(
+                ImageReader(str(PHOTO)),
+                photo_x,
+                photo_y,
+                width=photo_size,
+                height=photo_size,
+                preserveAspectRatio=True,
+                anchor="c",
+                mask="auto",
+            )
+
+            c.restoreState()
+
+            c.setStrokeColor(ORANGE)
+            c.setLineWidth(2)
+            c.circle(
+                photo_x + photo_size / 2,
+                photo_y + photo_size / 2,
+                photo_size / 2 + 2,
+                fill=0,
+                stroke=1,
+            )
+
+        except Exception:
+            pass
+
+
+# ---------------------------------------------------------
+# Main column
+# ---------------------------------------------------------
+
+def draw_main(c):
+    # Shared body baseline keeps the main column visually aligned
+    # with the sidebar while preserving the existing design.
+    y = BODY_TOP - 22
+
+    # Profile
+    y = section_heading(c, "Profile", MAIN_TEXT_X, y, MAIN_TEXT_W)
+
+    profile = (
+        "Programmer and Web Developer with a strong interest in building "
+        "practical, responsive, and user-focused websites and web applications. "
+        "Experienced in developing modern web interfaces, working with "
+        "programming technologies, and turning ideas into functional digital "
+        "solutions. Passionate about continuous learning, problem-solving, "
+        "and using technology to create useful products and improve real-world "
+        "processes."
+    )
+
+    y = paragraph(
+        c,
+        profile,
+        MAIN_TEXT_X,
+        y,
+        MAIN_TEXT_W,
+        size=8.15,
+        leading=10.5,
+    )
+
+    y -= 8
+
+    # Projects
+    y = section_heading(
+        c,
+        "Projects & Practical Experience",
+        MAIN_TEXT_X,
+        y,
+        MAIN_TEXT_W,
+    )
+
+    projects = [
+        (
+            "Prometheus Market",
+            "E-commerce / Full-Stack Web Application",
+            "Developed a modern e-commerce platform with product management, "
+            "inventory intelligence, order management, customer features, "
+            "analytics, and responsive web interfaces.",
+            "HTML5, CSS3, JavaScript, Python, Flask, SQLite",
             [
-                ("BACKGROUND", (0, 0), (-1, -1), color),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-            ]
+                "Built responsive customer-facing commerce interfaces.",
+                "Implemented inventory, order, customer, and analytics workflows.",
+            ],
         ),
-    )
-
-
-def section(title, width):
-    return [
-        Paragraph(title.upper(), SECTION),
-        horizontal_rule(width),
-        Spacer(1, 3),
-    ]
-
-
-def sidebar_section(title, width):
-    return [
-        Paragraph(title.upper(), SIDEBAR_HEADING),
-        horizontal_rule(width, ACCENT, 0.55),
-        Spacer(1, 3),
-    ]
-
-
-# =========================================================
-# CONTENT WIDTHS
-# =========================================================
-
-CONTENT_W = PAGE_W - 20 * mm
-
-SIDEBAR_W = 43 * mm
-GAP_W = 6 * mm
-MAIN_W = CONTENT_W - SIDEBAR_W - GAP_W
-
-
-# =========================================================
-# HEADER
-# =========================================================
-
-header_text = [
-    Paragraph("JOEFEL MAL-ANG LATO", NAME),
-    Paragraph("PROGRAMMER / WEB DEVELOPER", ROLE),
-    Paragraph(
-        "Cebu, Philippines &nbsp;&nbsp;•&nbsp;&nbsp; "
-        "09610414212 &nbsp;&nbsp;•&nbsp;&nbsp; "
-        "joefellato215@gmail.com",
-        CONTACT,
-    ),
-]
-
-photo_flowable = Spacer(1, 1)
-
-if PHOTO.exists():
-    try:
-        photo_flowable = Image(
-            str(PHOTO),
-            width=27 * mm,
-            height=27 * mm,
-        )
-        photo_flowable.hAlign = "RIGHT"
-    except Exception:
-        pass
-
-
-header = Table(
-    [[header_text, photo_flowable]],
-    colWidths=[CONTENT_W - 31 * mm, 31 * mm],
-    rowHeights=[30 * mm],
-)
-
-header.setStyle(
-    TableStyle(
-        [
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]
-    )
-)
-
-
-# =========================================================
-# MAIN COLUMN
-# =========================================================
-
-main = []
-
-
-# ---------- PROFILE ----------
-
-main.extend(section("Profile", MAIN_W))
-
-profile = (
-    "Programmer and Web Developer with a strong interest in building practical, "
-    "responsive, and user-focused websites and web applications. Experienced in "
-    "developing modern web interfaces, working with programming technologies, and "
-    "turning ideas into functional digital solutions. Passionate about continuous "
-    "learning, problem-solving, and using technology to create useful products and "
-    "improve real-world processes."
-)
-
-main.append(P(profile))
-main.append(Spacer(1, 5))
-
-
-# ---------- PROJECTS ----------
-
-main.extend(section("Projects & Practical Experience", MAIN_W))
-
-projects = [
-    (
-        "Prometheus Market",
-        "E-commerce / Full-Stack Web Application",
-        "Developed a full-stack e-commerce platform with product management, "
-        "inventory intelligence, order management, customer features, analytics, "
-        "authentication, and responsive web interfaces using Python, Flask, "
-        "JavaScript, SQLite, HTML5, and CSS3.",
-    ),
-    (
-        "Miguel Lechon",
-        "Client Project • Business Website / Web Application",
-        "Designed and developed a responsive business website for Miguel Lechon, "
-        "a local lechon business, as a client project. Built the website to present "
-        "products and pricing clearly, improve customer inquiries and ordering, "
-        "and provide a mobile-friendly experience across devices. Implemented "
-        "frontend and backend functionality using HTML5, CSS3, JavaScript, "
-        "Python, and Flask.",
-    ),
-    (
-        "Oculus AI",
-        "AI Assistant / Python Project",
-        "Developed a Python-based AI assistant project focused on voice interaction, "
-        "automation, and practical assistant functionality.",
-    ),
-    (
-        "Personal Portfolio",
-        "Responsive Web Development",
-        "Built a responsive personal portfolio website to showcase projects, "
-        "technical skills, and professional work.",
-    ),
-]
-
-
-for title, subtitle, description in projects:
-    project = [
-        Paragraph(title, PROJECT_TITLE),
-        Paragraph(subtitle, PROJECT_ROLE),
-        Paragraph(description, BODY),
-    ]
-
-    project_table = Table(
-        [["", project]],
-        colWidths=[3 * mm, MAIN_W - 3 * mm],
-    )
-
-    project_table.setStyle(
-        TableStyle(
+        (
+            "Miguel Lechon",
+            "Client Project • Business Website / Web Application",
+            "Developed a responsive client website for a local lechon business, "
+            "focused on presenting products, pricing, inquiries, and ordering "
+            "through a professional digital experience.",
+            "HTML5, CSS3, JavaScript, Responsive Web Design",
             [
-                ("BACKGROUND", (0, 0), (0, 0), LINE),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (0, 0), 0),
-                ("RIGHTPADDING", (0, 0), (0, 0), 4),
-                ("LEFTPADDING", (1, 0), (1, 0), 8),
-                ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-            ]
-        )
-    )
-
-    main.append(project_table)
-    main.append(Spacer(1, 5))
-
-
-# ---------- EDUCATION ----------
-
-main.extend(section("Education", MAIN_W))
-
-main.extend(
-    [
-        Paragraph(
-            "Colegio De San Antonio De Padua (CSAP)",
-            PROJECT_TITLE,
+                "Created a mobile-friendly layout for business content and services.",
+                "Focused on clear presentation, usability, and responsive design.",
+            ],
         ),
-        Paragraph(
-            "Computer Engineering — Undergraduate",
-            PROJECT_ROLE,
+        (
+            "Oculus AI",
+            "AI Assistant / Python Project",
+            "Developed an AI assistant project using Python with a focus on "
+            "automation, voice interaction, tools, and intelligent workflows.",
+            "Python, Flask, AI Tools, Automation",
+            [
+                "Developed Python-based assistant functionality and automation workflows.",
+                "Explored voice interaction and tool-based intelligent workflows.",
+            ],
         ),
-        Paragraph(
-            "Degree Not Completed",
-            SMALL,
+        (
+            "Personal Portfolio",
+            "Responsive Web Development",
+            "Designed and developed a responsive personal portfolio showcasing "
+            "programming, web-development, and project work.",
+            "HTML5, CSS3, JavaScript, Responsive Web Design",
+            [
+                "Created a responsive portfolio to present technical projects and skills.",
+                "Focused on clean navigation, presentation, and mobile usability.",
+            ],
         ),
     ]
-)
 
+    for title, subtitle, description, technologies, bullets in projects:
+        c.setFillColor(TEXT)
+        c.setFont("Helvetica-Bold", 9.4)
+        c.drawString(MAIN_TEXT_X, y, title)
+        y -= 10
 
-# =========================================================
-# SIDEBAR
-# =========================================================
-
-sidebar = []
-
-
-# ---------- CONTACT ----------
-
-sidebar.extend(sidebar_section("Contact", SIDEBAR_W))
-
-sidebar.append(
-    Paragraph(
-        "<b>Cebu, Philippines</b><br/>"
-        "09610414212<br/>"
-        "joefellato215@gmail.com",
-        SIDEBAR_BODY,
-    )
-)
-
-sidebar.append(Spacer(1, 7))
-
-
-# ---------- SKILLS ----------
-
-sidebar.extend(sidebar_section("Skills", SIDEBAR_W))
-
-skills = [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "Python",
-    "Flask",
-    "Git",
-    "GitHub",
-    "Responsive Web Design",
-    "UI/UX Design",
-    "REST APIs",
-    "SQLite",
-    "Web Application Development",
-]
-
-for skill in skills:
-    sidebar.append(
-        Paragraph(
-            "• " + skill,
-            SIDEBAR_BODY,
+        c.setFillColor(MUTED)
+        c.setFont("Helvetica-Bold", 7.25)
+        y = paragraph(
+            c,
+            subtitle,
+            MAIN_TEXT_X,
+            y,
+            MAIN_TEXT_W,
+            font="Helvetica-Bold",
+            size=7.25,
+            leading=9,
+            color=MUTED,
         )
+
+        y -= 2
+
+        y = paragraph(
+            c,
+            description,
+            MAIN_TEXT_X,
+            y,
+            MAIN_TEXT_W,
+            size=7.55,
+            leading=9.3,
+        )
+
+        y -= 2
+
+        y = paragraph(
+            c,
+            "Technologies: " + technologies,
+            MAIN_TEXT_X,
+            y,
+            MAIN_TEXT_W,
+            font="Helvetica-Bold",
+            size=7.05,
+            leading=8.6,
+            color=MUTED,
+        )
+
+        y -= 2
+
+        for item in bullets:
+            y = bullet(
+                c,
+                item,
+                MAIN_TEXT_X,
+                y,
+                MAIN_TEXT_W,
+                size=7.25,
+                leading=8.8,
+            )
+
+        y -= 5
+
+    # Reference
+    y = section_heading(c, "Reference", MAIN_TEXT_X, y, MAIN_TEXT_W)
+
+    c.setFillColor(TEXT)
+    c.setFont("Helvetica-Bold", 8.8)
+    c.drawString(MAIN_TEXT_X, y, "Marlon C. Gacrama")
+    y -= 11
+
+    c.setFillColor(MUTED)
+    c.setFont("Helvetica", 7.5)
+    c.drawString(MAIN_TEXT_X, y, "Friend")
+    y -= 10
+    c.drawString(MAIN_TEXT_X, y, "maruronu@gmail.com")
+    y -= 10
+    c.drawString(MAIN_TEXT_X, y, "(+63) 939-681-0206")
+
+
+# ---------------------------------------------------------
+# Sidebar
+# ---------------------------------------------------------
+
+def draw_sidebar(c):
+    # Same top baseline as the main column for a cleaner vertical rhythm.
+    y = BODY_TOP - 22
+
+    # Contact
+    y = section_heading(
+        c,
+        "Contact",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        dark=True,
     )
 
-sidebar.append(Spacer(1, 7))
+    contact = [
+        ("EMAIL", "joefellato215@gmail.com"),
+        ("PHONE", "09610414212"),
+        ("LOCATION", "Cebu, Philippines"),
+    ]
 
+    for label, value in contact:
+        c.setFillColor(ORANGE)
+        c.setFont("Helvetica-Bold", 6.7)
+        c.drawString(SIDE_TEXT_X, y, label)
 
-# ---------- EDUCATION ----------
+        y -= 8
 
-sidebar.extend(sidebar_section("Education", SIDEBAR_W))
+        y = sidebar_paragraph(
+            c,
+            value,
+            SIDE_TEXT_X,
+            y,
+            SIDE_TEXT_W,
+            size=7.8,
+            leading=9.7,
+        )
 
-sidebar.append(
-    Paragraph(
-        "<b>CSAP</b><br/>"
-        "Computer Engineering<br/>"
-        "Undergraduate<br/>"
+        y -= 7
+
+    # Education
+    y = section_heading(
+        c,
+        "Education",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        dark=True,
+    )
+
+    c.setFillColor(SIDEBAR_TEXT)
+    c.setFont("Helvetica-Bold", 8.1)
+    y = sidebar_paragraph(
+        c,
+        "Computer Engineering — Undergraduate",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        font="Helvetica-Bold",
+        size=8.1,
+        leading=10.2,
+    )
+
+    y -= 2
+
+    y = sidebar_paragraph(
+        c,
+        "Colegio De San Antonio De Padua (CSAP)",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        size=7.8,
+        leading=9.7,
+    )
+
+    y -= 2
+
+    y = sidebar_paragraph(
+        c,
+        "Computer Engineering",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        size=7.6,
+        leading=9.5,
+    )
+
+    y -= 2
+
+    y = sidebar_paragraph(
+        c,
         "Degree Not Completed",
-        SIDEBAR_BODY,
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        size=7.6,
+        leading=9.5,
+        color=SIDEBAR_MUTED,
     )
-)
 
-sidebar.append(Spacer(1, 7))
+    y -= 8
 
-
-# ---------- REFERENCE ----------
-
-sidebar.extend(sidebar_section("Reference", SIDEBAR_W))
-
-sidebar.append(
-    Paragraph(
-        "<b>Marlon C. Gacrama</b><br/>"
-        "Friend<br/>"
-        "maruronu@gmail.com<br/>"
-        "(+63) 939-681-0206",
-        SIDEBAR_BODY,
+    # Skills
+    y = section_heading(
+        c,
+        "Skills",
+        SIDE_TEXT_X,
+        y,
+        SIDE_TEXT_W,
+        dark=True,
     )
-)
+
+    skills = [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Python",
+        "Flask",
+        "Git",
+        "GitHub",
+        "Responsive Web Design",
+        "UI/UX Design",
+        "REST APIs",
+        "SQLite",
+        "Web Application Development",
+    ]
+
+    # Two compact skill columns.
+    col_gap = 10
+    col_w = (SIDE_TEXT_W - col_gap) / 2
+
+    left_skills = skills[:6]
+    right_skills = skills[6:]
+
+    skill_y = y
+
+    for skill in left_skills:
+        c.setFillColor(ORANGE)
+        c.circle(SIDE_TEXT_X + 2, skill_y + 2, 1.5, fill=1, stroke=0)
+
+        c.setFillColor(SIDEBAR_TEXT)
+        c.setFont("Helvetica", 7.35)
+        c.drawString(SIDE_TEXT_X + 8, skill_y, skill)
+
+        skill_y -= 12
+
+    skill_y = y
+
+    right_x = SIDE_TEXT_X + col_w + col_gap
+
+    for skill in right_skills:
+        c.setFillColor(ORANGE)
+        c.circle(right_x + 2, skill_y + 2, 1.5, fill=1, stroke=0)
+
+        c.setFillColor(SIDEBAR_TEXT)
+        c.setFont("Helvetica", 7.35)
+        c.drawString(right_x + 8, skill_y, skill)
+
+        skill_y -= 13
 
 
-# =========================================================
-# COLUMN FRAMES
-# =========================================================
+# ---------------------------------------------------------
+# Document
+# ---------------------------------------------------------
 
-sidebar_frame = KeepInFrame(
-    SIDEBAR_W,
-    235 * mm,
-    sidebar,
-    mode="shrink",
-)
+def build_pdf():
+    c = canvas.Canvas(str(OUTPUT), pagesize=A4)
+    c.setTitle("Joefel Mal-ang Lato — Resume")
+    c.setAuthor("Joefel Mal-ang Lato")
 
-main_frame = KeepInFrame(
-    MAIN_W,
-    235 * mm,
-    main,
-    mode="shrink",
-)
+    # Base page.
+    c.setFillColor(CREAM)
+    c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
 
+    # Dark sidebar body.
+    c.setFillColor(DARK)
+    c.rect(SIDE_X, 0, SIDE_W, PAGE_H - TOP - HEADER_H, fill=1, stroke=0)
 
-body = Table(
-    [["", sidebar_frame, "", main_frame]],
-    colWidths=[0 * mm, SIDEBAR_W, GAP_W, MAIN_W],
-    hAlign="LEFT",
-)
+    # Header.
+    draw_header(c)
 
-body.setStyle(
-    TableStyle(
-        [
-            ("BACKGROUND", (1, 0), (1, 0), PANEL),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 8),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]
-    )
-)
+    # Main and sidebar.
+    draw_main(c)
+    draw_sidebar(c)
+
+    # Vertical divider.
+    c.setStrokeColor(ORANGE)
+    c.setLineWidth(0.8)
+    c.line(SIDE_X, BODY_BOTTOM, SIDE_X, BODY_TOP)
+
+    c.showPage()
+    c.save()
 
 
-# =========================================================
-# DOCUMENT
-# =========================================================
-
-story = [
-    header,
-    Spacer(1, 2),
-    horizontal_rule(CONTENT_W, ACCENT, 0.8),
-    Spacer(1, 6),
-    body,
-]
-
-
-doc.build(story)
-
-print("PDF generated successfully.")
-print(f"Output: {OUTPUT}")
-print(f"Photo used: {'YES' if PHOTO.exists() else 'NO'}")
-print("Layout: professional two-column A4")
-print("Content: preserved")
+if __name__ == "__main__":
+    build_pdf()
+    print(f"Generated: {OUTPUT}")
