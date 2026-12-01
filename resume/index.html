@@ -111,10 +111,12 @@ document.addEventListener("DOMContentLoaded", function () {
       ? educationParts.join(" · ")
       : "Education details";
 
-    preview.experience.textContent = value(
-      fields.experience,
-      "Add your professional experience or project experience here."
-    );
+    /*
+     * CV-8.53 — Projects & Practical Experience is now
+     * represented by the authoritative four-project preview
+     * markup below. Do not overwrite #preview-experience with
+     * the legacy single-textarea renderer.
+     */
 
     preview.skillName.textContent = value(
       fields.primarySkill,
@@ -126,20 +128,72 @@ document.addEventListener("DOMContentLoaded", function () {
       "Developing"
     );
 
-    preview.skills.innerHTML = "";
+    /*
+     * CV-8.49 — categorized Skills renderer.
+     *
+     * The Additional Skills textarea remains the single
+     * editable source of truth. The preview organizes those
+     * skills into professional categories.
+     */
+    if (preview.skills) {
+      preview.skills.replaceChildren();
 
-    const skills = value(fields.additionalSkills, "")
-      .split(",")
-      .map(skill => skill.trim())
-      .filter(Boolean);
+      const skillCategories = [
+        {
+          name: "Programming & Web Technologies",
+          skills: ["HTML5", "CSS3", "JavaScript", "Python"]
+        },
+        {
+          name: "Frameworks & APIs",
+          skills: ["Flask", "REST APIs"]
+        },
+        {
+          name: "Databases",
+          skills: ["SQLite"]
+        },
+        {
+          name: "Development Tools",
+          skills: ["Git", "GitHub"]
+        },
+        {
+          name: "Design & Front-End",
+          skills: ["Responsive Web Design", "UI/UX Design"]
+        }
+      ];
 
-    skills.forEach(skill => {
-      const badge = document.createElement("span");
-      badge.className =
-        "rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700";
-      badge.textContent = skill;
-      preview.skills.appendChild(badge);
-    });
+      const availableSkills = new Set(
+        value(fields.additionalSkills, "")
+          .split(",")
+          .map(skill => skill.trim())
+          .filter(Boolean)
+      );
+
+      skillCategories.forEach((category) => {
+        const categorySkills = category.skills.filter(
+          skill => availableSkills.has(skill)
+        );
+
+        if (!categorySkills.length) return;
+
+        const categoryBlock = document.createElement("div");
+        categoryBlock.className = "cv-skill-category";
+
+        const categoryTitle = document.createElement("div");
+        categoryTitle.className = "cv-skill-category-title";
+        categoryTitle.textContent = category.name;
+
+        categoryBlock.appendChild(categoryTitle);
+
+        categorySkills.forEach((skill) => {
+          const item = document.createElement("div");
+          item.className = "cv-preview-skill";
+          item.textContent = skill;
+          categoryBlock.appendChild(item);
+        });
+
+        preview.skills.appendChild(categoryBlock);
+      });
+    }
 
     const referenceName = value(fields.referenceName, "");
     const relationship = value(fields.relationship, "");
@@ -737,7 +791,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <img
               id="builder-profile-photo"
               src=""
-              alt="Joefel Mal-ang Lato profile photo"
+              alt="Joefel Mal-Ang Lato profile photo"
               class="h-full w-full object-cover"
             >
           </div>
@@ -751,7 +805,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <h1
               class="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl"
             >
-              Joefel Mal-ang Lato
+              Joefel Mal-Ang Lato
             </h1>
 
             <p class="mt-2 text-base font-semibold text-slate-700">
@@ -761,9 +815,9 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="mt-4 flex flex-col gap-1.5 text-sm text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
               <span>Cebu, Philippines</span>
               <span class="hidden sm:inline text-slate-300">•</span>
-              <span>09610414212</span>
+              <span>09611041412</span>
               <span class="hidden sm:inline text-slate-300">•</span>
-              <span class="break-all">joefellato215@gmail.com</span>
+              <span class="break-all">joefelato215@gmail.com</span>
             </div>
 
           </div>
@@ -944,7 +998,7 @@ document.addEventListener("DOMContentLoaded", function () {
               name="middle_name"
               type="text"
               autocomplete="additional-name"
-              value="Mal-ang"
+              value="Mal-Ang"
               placeholder="Middle name"
               class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             >
@@ -987,7 +1041,7 @@ document.addEventListener("DOMContentLoaded", function () {
               name="email"
               type="email"
               autocomplete="email"
-              value="joefellato215@gmail.com"
+              value="joefelato215@gmail.com"
               placeholder="you@example.com"
               required
               class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
@@ -1009,7 +1063,7 @@ document.addEventListener("DOMContentLoaded", function () {
               name="phone"
               type="tel"
               autocomplete="tel"
-              value="09610414212"
+              value="09611041412"
               placeholder="+63 912 345 6789"
               class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             >
@@ -1125,7 +1179,7 @@ document.addEventListener("DOMContentLoaded", function () {
               id="degree"
               name="degree"
               type="text"
-              value="Computer Engineering — Undergraduate" placeholder="Bachelor's Degree"
+              value="Computer Engineering" placeholder="Bachelor's Degree"
               class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             >
           </div>
@@ -1468,7 +1522,7 @@ document.addEventListener("DOMContentLoaded", function () {
               rows="4"
               placeholder="HTML, CSS, Python, Flask, Git, UI Design..."
               class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-6 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
-            >HTML5, CSS3, JavaScript, Python, Flask, Git, GitHub, Responsive Web Design, UI/UX Design, REST APIs, SQLite, Web Application Development</textarea>
+            >HTML5, CSS3, JavaScript, Python, Flask, Git, GitHub, Responsive Web Design, UI/UX Design, REST APIs, SQLite</textarea>
 
             <p class="mt-2 text-xs text-slate-400">
               Separate skills with commas.
@@ -1560,7 +1614,7 @@ document.addEventListener("DOMContentLoaded", function () {
               id="reference-email"
               name="reference_email"
               type="email"
-              value="maruronu@gmail.com"
+              value="marlonuno@gmail.com"
               placeholder="reference@example.com"
               class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             >
@@ -1579,7 +1633,7 @@ document.addEventListener("DOMContentLoaded", function () {
               id="reference-phone"
               name="reference_phone"
               type="tel"
-              value="(+63) 939-681-0206"
+              value="(463) 838-6506"
               placeholder="+63 912 345 6789"
               class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             >
@@ -1645,7 +1699,7 @@ document.addEventListener("DOMContentLoaded", function () {
                   id="preview-name"
                   class="text-3xl font-extrabold tracking-tight sm:text-4xl"
                 >
-                  Joefel Mal-ang Lato
+                  Joefel Mal-Ang Lato
                 </p>
 
                 <p
@@ -1656,8 +1710,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 </p>
 
                 <div class="cv-contact">
-                  <span id="preview-email">joefellato215@gmail.com</span>
-                  <span id="preview-phone">09610414212</span>
+                  <span id="preview-email">joefelato215@gmail.com</span>
+                  <span id="preview-phone">09611041412</span>
                   <span id="preview-location">Cebu, Philippines</span>
                 </div>
 
@@ -1933,14 +1987,14 @@ document.addEventListener("DOMContentLoaded", function () {
                   <div class="cv-contact-item">
                     <span class="cv-contact-label">Email</span>
                     <span id="preview-sidebar-email" class="cv-contact-value">
-                      joefellato215@gmail.com
+                      joefelato215@gmail.com
                     </span>
                   </div>
 
                   <div class="cv-contact-item">
                     <span class="cv-contact-label">Phone</span>
                     <span id="preview-sidebar-phone" class="cv-contact-value">
-                      09610414212
+                      09611041412
                     </span>
                   </div>
 
@@ -2137,7 +2191,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (previewPhoto) {
       previewPhoto.src = PHOTO_SRC;
-      previewPhoto.alt = "Joefel Mal-ang Lato profile photo";
+      previewPhoto.alt = "Joefel Mal-Ang Lato profile photo";
     }
 
     if (previewWrap) {
@@ -2146,7 +2200,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (builderPhoto) {
       builderPhoto.src = PHOTO_SRC;
-      builderPhoto.alt = "Joefel Mal-ang Lato profile photo";
+      builderPhoto.alt = "Joefel Mal-Ang Lato profile photo";
     }
 
     if (builderWrap) {
@@ -4174,10 +4228,10 @@ document.addEventListener("DOMContentLoaded", function () {
         : (fallback || "");
 
     previewEmail.textContent =
-      read(email, "joefellato215@gmail.com");
+      read(email, "joefelato215@gmail.com");
 
     previewPhone.textContent =
-      read(phone, "09610414212");
+      read(phone, "09611041412");
 
     previewLocation.textContent =
       read(location, "Cebu, Philippines");
@@ -4209,3 +4263,129 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 </script>
+
+<style id="cv843-authoritative-skills">
+/* CV-8.43 — authoritative web-preview Skills rendering */
+#resume-preview #preview-skills {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#resume-preview #preview-skills > * {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 3px 0 3px 16px !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+  color: #fff5ed !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+  font-weight: 500 !important;
+}
+
+#resume-preview #preview-skills > *::before {
+  content: "•" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 3px !important;
+  display: block !important;
+  color: #f39a3d !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  font-weight: 900 !important;
+}
+</style>
+
+
+<style id="cv849-categorized-skills">
+/* CV-8.49 — categorized Skills presentation */
+
+#resume-preview #preview-skills {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 9px !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#resume-preview #preview-skills .cv-skill-category {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#resume-preview #preview-skills .cv-skill-category-title {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 2px !important;
+  padding: 0 !important;
+  color: #f39a3d !important;
+  background: transparent !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 7.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 800 !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase !important;
+}
+
+#resume-preview #preview-skills .cv-preview-skill {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 2px 0 2px 12px !important;
+  color: #fff5ed !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 8.8px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+
+#resume-preview #preview-skills .cv-preview-skill::before {
+  content: "•" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 2px !important;
+  display: block !important;
+  color: #f39a3d !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+  font-weight: 900 !important;
+}
+</style>

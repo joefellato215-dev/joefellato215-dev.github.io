@@ -407,9 +407,9 @@ def draw_main(c):
     c.setFont("Helvetica", 7.5)
     c.drawString(MAIN_TEXT_X, y, "Friend")
     y -= 10
-    c.drawString(MAIN_TEXT_X, y, "maruronu@gmail.com")
+    c.drawString(MAIN_TEXT_X, y, "marlonuno@gmail.com")
     y -= 10
-    c.drawString(MAIN_TEXT_X, y, "(+63) 939-681-0206")
+    c.drawString(MAIN_TEXT_X, y, "(463) 838-6506")
 
 
 # ---------------------------------------------------------
@@ -431,8 +431,8 @@ def draw_sidebar(c):
     )
 
     contact = [
-        ("EMAIL", "joefellato215@gmail.com"),
-        ("PHONE", "09610414212"),
+        ("EMAIL", "joefelato215@gmail.com"),
+        ("PHONE", "09611041412"),
         ("LOCATION", "Cebu, Philippines"),
     ]
 
@@ -539,7 +539,6 @@ def draw_sidebar(c):
         "UI/UX Design",
         "REST APIs",
         "SQLite",
-        "Web Application Development",
     ]
 
     # Two compact skill columns.
@@ -582,8 +581,8 @@ def draw_sidebar(c):
 
 def build_pdf():
     c = canvas.Canvas(str(OUTPUT), pagesize=A4)
-    c.setTitle("Joefel Mal-ang Lato — Resume")
-    c.setAuthor("Joefel Mal-ang Lato")
+    c.setTitle("Joefel Mal-Ang Lato — Resume")
+    c.setAuthor("Joefel Mal-Ang Lato")
 
     # Base page.
     c.setFillColor(CREAM)
