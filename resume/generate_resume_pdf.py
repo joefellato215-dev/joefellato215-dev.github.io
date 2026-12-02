@@ -255,13 +255,11 @@ def draw_main(c):
     y = section_heading(c, "Profile", MAIN_TEXT_X, y, MAIN_TEXT_W)
 
     profile = (
-        "Programmer and Web Developer with a strong interest in building "
-        "practical, responsive, and user-focused websites and web applications. "
-        "Experienced in developing modern web interfaces, working with "
-        "programming technologies, and turning ideas into functional digital "
-        "solutions. Passionate about continuous learning, problem-solving, "
-        "and using technology to create useful products and improve real-world "
-        "processes."
+        "Programmer and Web Developer focused on building practical, responsive, "
+        "and user-focused websites and web applications. Experienced in "
+        "developing modern interfaces and functional digital solutions, with a "
+        "strong interest in continuous learning, problem-solving, and real-world "
+        "technology."
     )
 
     y = paragraph(
@@ -300,10 +298,10 @@ def draw_main(c):
         ),
         (
             "Miguel Lechon",
-            "Client Project • Business Website / Web Application",
+            "Client Project • Business Website",
             "Developed a responsive client website for a local lechon business, "
-            "focused on presenting products, pricing, inquiries, and ordering "
-            "through a professional digital experience.",
+            "presenting products, pricing, inquiries, and ordering through a "
+            "professional digital experience.",
             "HTML5, CSS3, JavaScript, Responsive Web Design",
             [
                 "Created a mobile-friendly layout for business content and services.",
@@ -325,7 +323,7 @@ def draw_main(c):
             "Personal Portfolio",
             "Responsive Web Development",
             "Designed and developed a responsive personal portfolio showcasing "
-            "programming, web-development, and project work.",
+            "programming, web development, and project work.",
             "HTML5, CSS3, JavaScript, Responsive Web Design",
             [
                 "Created a responsive portfolio to present technical projects and skills.",
@@ -574,6 +572,10 @@ def draw_sidebar(c):
 
         skill_y -= 13
 
+    # CV-8.84A — return the actual bottom coordinate of
+    # the lower/right skill column.
+    return skill_y
+
 
 # ---------------------------------------------------------
 # Document
@@ -588,15 +590,32 @@ def build_pdf():
     c.setFillColor(CREAM)
     c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
 
-    # Dark sidebar body.
-    c.setFillColor(DARK)
-    c.rect(SIDE_X, 0, SIDE_W, PAGE_H - TOP - HEADER_H, fill=1, stroke=0)
-
     # Header.
     draw_header(c)
 
-    # Main and sidebar.
+    # Main column.
     draw_main(c)
+
+    # Full-height sidebar body.
+    #
+    # The dark sidebar is a structural column, not a content-sized
+    # panel. Lock its bottom edge to BODY_BOTTOM so the dark column
+    # always reaches the exact bottom of the CV body.
+    c.setFillColor(DARK)
+
+    sidebar_bg_bottom = BODY_BOTTOM
+    sidebar_bg_height = BODY_TOP - BODY_BOTTOM
+
+    c.rect(
+        SIDE_X,
+        sidebar_bg_bottom,
+        SIDE_W,
+        sidebar_bg_height,
+        fill=1,
+        stroke=0,
+    )
+
+    # Draw sidebar content over the full-height background.
     draw_sidebar(c)
 
     # Vertical divider.
