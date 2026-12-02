@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
     school: get("school"),
     degree: get("degree"),
     field: get("field"),
-    educationStatus: get("education-status"),
+    educationStatus: get("graduation"),
     experience: get("experience"),
     primarySkill: get("primary-skill"),
     skillLevel: get("skill-level"),
@@ -102,14 +102,27 @@ document.addEventListener("DOMContentLoaded", function () {
       "Degree / Qualification"
     );
 
-    const educationParts = [
-      value(fields.field, ""),
-      value(fields.educationStatus, "")
-    ].filter(Boolean);
+    /*
+     * Education display:
+     * - Degree line already contains the field/level.
+     * - School line contains the institution.
+     * - Field/status line contains only completion status.
+     *
+     * Do not render fields.field here because it duplicates
+     * the Computer Engineering degree information.
+     */
+    const educationStatusLabels = {
+      undergraduate: "Degree Not Completed",
+      "coursework-completed": "Coursework Completed",
+      "currently-studying": "Currently Studying",
+      "degree-completed": "Degree Completed"
+    };
 
-    preview.field.textContent = educationParts.length
-      ? educationParts.join(" · ")
-      : "Education details";
+    const educationStatus = value(fields.educationStatus, "");
+    preview.field.textContent =
+      educationStatusLabels[educationStatus] ||
+      educationStatus ||
+      "Education details";
 
     /*
      * CV-8.53 — Projects & Practical Experience is now
