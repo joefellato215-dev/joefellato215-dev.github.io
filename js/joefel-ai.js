@@ -833,7 +833,26 @@
     ) {
 
       return answerAIWork();
+    }
 
+    /*
+     * 3. Explicit navigation to Joefel AI
+     */
+
+    if (
+      /(?:open|show|go to|take me to|navigate to|bring me to|jump to|view).*(?:joefel\s*)?(?:ai|artificial intelligence)(?:\s+section)?/.test(
+        q
+      ) ||
+      /(?:joefel\s*)?(?:ai|artificial intelligence)(?:\s+section)?\s+(?:open|show|go to)/.test(
+        q
+      )
+    ) {
+      return {
+        text: "Opening Joefel AI.",
+        actions: [
+          { label: "Open Joefel AI", action: "ai" }
+        ]
+      };
     }
 
 
@@ -1045,6 +1064,21 @@
     };
 
 
+
+    if (action === "ai") {
+      const section = document.querySelector("#agentic-ai");
+
+      section?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      window.setTimeout(() => {
+        document.querySelector("#agentic-ai-input")?.focus();
+      }, 500);
+
+      return;
+    }
 
     if (action === "projects") {
 
@@ -1258,6 +1292,15 @@
 
 
 
+
+      const navigationAction = Array.isArray(result.actions)
+        ? result.actions.find((item) => item?.action === "ai")
+        : null;
+
+      if (navigationAction) {
+        executeAction(navigationAction.action);
+      }
+
       send.disabled = false;
 
       input.focus();
@@ -1270,9 +1313,35 @@
 
   const form = $("#agentic-ai-form");
 
+  const voiceButton = $("#agentic-ai-voice");
+  const voiceLabel = $("#agentic-ai-voice-label");
 
+  let voiceEnabled = true;
+
+  const updateVoiceControl = () => {
+    if (!voiceButton || !voiceLabel) {
+      return;
+    }
+
+    voiceButton.setAttribute("aria-pressed", String(voiceEnabled));
+
+    voiceButton.setAttribute(
+      "aria-label",
+      voiceEnabled
+        ? "Turn voice output off"
+        : "Turn voice output on"
+    );
+
+    voiceLabel.textContent = voiceEnabled
+      ? "Voice On"
+      : "Voice Off";
+  };
 
   const speakAnswer = (text) => {
+    if (!voiceEnabled) {
+      return;
+    }
+
     if (!("speechSynthesis" in window) ||
         typeof window.SpeechSynthesisUtterance !== "function") {
       if (status) {
@@ -1380,6 +1449,25 @@
     }, 1000);
   };
 
+
+
+  voiceButton?.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+
+    if (!voiceEnabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+
+      if (status) {
+        status.textContent = "Voice Off";
+      }
+    } else if (status) {
+      status.textContent = "Ready";
+    }
+
+    updateVoiceControl();
+  });
+
+  updateVoiceControl();
 
 
   form?.addEventListener("submit", (event) => {
