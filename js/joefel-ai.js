@@ -1273,83 +1273,111 @@
 
 
   const speakAnswer = (text) => {
-
-    if (!("speechSynthesis" in window)) {
-
+    if (!("speechSynthesis" in window) ||
+        typeof window.SpeechSynthesisUtterance !== "function") {
+      if (status) {
+        status.textContent = "Voice unavailable";
+      }
       return;
-
     }
-
-
 
     const spokenText = String(text || "").trim();
 
-
-
     if (!spokenText) {
-
       return;
-
     }
 
+    const synth = window.speechSynthesis;
 
+    synth.cancel();
 
-    window.speechSynthesis.cancel();
+    try {
+      synth.resume();
+    } catch (error) {
+      console.warn("Joefel AI: speech resume failed.", error);
+    }
 
+    const speak = () => {
+      const utterance = new SpeechSynthesisUtterance(spokenText);
 
+      utterance.lang = "en-US";
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      utterance.volume = 1;
 
-    const utterance = new SpeechSynthesisUtterance(spokenText);
+      const voices = synth.getVoices();
 
+      const preferredVoice =
+        voices.find((voice) => /^en-US$/i.test(voice.lang)) ||
+        voices.find((voice) => /^en-/i.test(voice.lang)) ||
+        voices.find((voice) => /English/i.test(voice.name));
 
-
-    utterance.lang = "en-US";
-
-    utterance.rate = 0.95;
-
-    utterance.pitch = 1;
-
-    utterance.volume = 1;
-
-
-
-    utterance.onstart = () => {
-
-      if (status) {
-
-        status.textContent = "Speaking…";
-
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
       }
 
+      utterance.onstart = () => {
+        if (status) {
+          status.textContent = "Speaking…";
+        }
+      };
+
+      utterance.onend = () => {
+        if (status) {
+          status.textContent = "Ready";
+        }
+      };
+
+      utterance.onerror = (event) => {
+        console.warn("Joefel AI speech error:", event);
+
+        if (status) {
+          status.textContent = "Voice unavailable";
+        }
+      };
+
+      try {
+        synth.resume();
+        synth.speak(utterance);
+      } catch (error) {
+        console.error("Joefel AI speech failed:", error);
+
+        if (status) {
+          status.textContent = "Voice unavailable";
+        }
+      }
     };
 
+    const voices = synth.getVoices();
 
+    if (voices.length) {
+      speak();
+      return;
+    }
 
-    utterance.onend = () => {
+    let handled = false;
 
-      if (status) {
-
-        status.textContent = "Ready";
-
+    const handleVoicesChanged = () => {
+      if (handled) {
+        return;
       }
 
+      handled = true;
+      synth.removeEventListener("voiceschanged", handleVoicesChanged);
+      speak();
     };
 
+    synth.addEventListener("voiceschanged", handleVoicesChanged);
 
-
-    utterance.onerror = () => {
-
-      if (status) {
-
-        status.textContent = "Ready";
-
+    window.setTimeout(() => {
+      if (handled) {
+        return;
       }
 
-    };
-
-
-
-    window.speechSynthesis.speak(utterance);
-
+      handled = true;
+      synth.removeEventListener("voiceschanged", handleVoicesChanged);
+      speak();
+    }, 1000);
   };
 
 
