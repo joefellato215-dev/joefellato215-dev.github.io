@@ -280,11 +280,25 @@
 
 
 
+    const projectType = {
+
+      "E-Commerce / Full Stack": "a full-stack e-commerce project",
+
+      "Business Website": "a business website",
+
+      "AI Project": "an AI project"
+
+    }[project.type] ||
+
+      `${/^[aeiou]/i.test(project.type) ? "an" : "a"} ${project.type}`;
+
+
+
     return {
 
       text:
 
-        `${name} is ${/^[aeiou]/i.test(project.type) ? "an" : "a"} ${project.type}.\n\n` +
+        `${name} is ${projectType}.\n\n` +
 
         `Status: ${project.status}\n\n` +
 
