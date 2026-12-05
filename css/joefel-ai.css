@@ -464,3 +464,1382 @@
     padding: 0 15px;
   }
 }
+
+/* =========================================================
+   R20-A — JOEFEL AI PROFESSIONAL UI REFINEMENT
+   Visual refinement only.
+   Existing AI behavior and R19 navigation remain unchanged.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Section presentation
+   --------------------------------------------------------- */
+
+#agentic-ai {
+  isolation: isolate;
+}
+
+.agentic-ai-shell {
+  position: relative;
+}
+
+.agentic-ai-heading {
+  position: relative;
+}
+
+.agentic-ai-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.agentic-ai-title {
+  text-wrap: balance;
+}
+
+.agentic-ai-description {
+  max-width: 640px;
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------
+   Main assistant panel
+   --------------------------------------------------------- */
+
+.agentic-ai-panel {
+  border-color: rgba(15, 23, 42, 0.09);
+  border-radius: 30px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.985),
+      rgba(249, 250, 252, 0.98)
+    );
+  box-shadow:
+    0 34px 90px rgba(15, 23, 42, 0.10),
+    0 10px 28px rgba(15, 23, 42, 0.055);
+  transform: translateZ(0);
+}
+
+.agentic-ai-panel::before {
+  height: 3px;
+  background:
+    linear-gradient(
+      90deg,
+      #4338ca 0%,
+      #6366f1 42%,
+      #818cf8 70%,
+      rgba(129, 140, 248, 0) 100%
+    );
+}
+
+/* ---------------------------------------------------------
+   Assistant header
+   --------------------------------------------------------- */
+
+.agentic-ai-topbar {
+  min-height: 86px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.agentic-ai-brand {
+  min-width: 0;
+}
+
+.agentic-ai-avatar {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      145deg,
+      #312e81,
+      #4f46e5 58%,
+      #6366f1
+    );
+  box-shadow:
+    0 10px 24px rgba(67, 56, 202, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.agentic-ai-brand-name {
+  letter-spacing: -0.02em;
+}
+
+.agentic-ai-brand-subtitle {
+  letter-spacing: 0.01em;
+}
+
+/* Status becomes a compact product indicator */
+
+.agentic-ai-status-wrap {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 7px;
+}
+
+.agentic-ai-status-dot {
+  width: 8px;
+  height: 8px;
+  flex-basis: 8px;
+  box-shadow:
+    0 0 0 4px rgba(18, 183, 106, 0.08);
+}
+
+/* ---------------------------------------------------------
+   Voice and utility controls
+   --------------------------------------------------------- */
+
+.agentic-ai-voice {
+  min-height: 34px;
+  padding: 8px 12px;
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.035);
+}
+
+.agentic-ai-voice:hover {
+  border-color: rgba(79, 70, 229, 0.34);
+  background: #ffffff;
+  color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.agentic-ai-voice[aria-pressed="false"] {
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+.agentic-ai-clear {
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.agentic-ai-clear:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+/* ---------------------------------------------------------
+   Conversation
+   --------------------------------------------------------- */
+
+#agentic-ai-chat {
+  position: relative;
+  min-height: 360px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.035);
+  background:
+    radial-gradient(
+      circle at 92% 4%,
+      rgba(99, 102, 241, 0.07),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 5% 94%,
+      rgba(99, 102, 241, 0.035),
+      transparent 24%
+    ),
+    #fbfcfe;
+}
+
+.agentic-message {
+  animation: joefelAiMessageIn 0.24s ease both;
+}
+
+.agentic-message-meta {
+  letter-spacing: 0.01em;
+}
+
+.agentic-message-bubble {
+  border-color: rgba(15, 23, 42, 0.075);
+  border-radius: 17px 17px 17px 6px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.035),
+    0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.agentic-message-user .agentic-message-bubble {
+  border-radius: 17px 17px 6px 17px;
+  background:
+    linear-gradient(
+      145deg,
+      #4f46e5,
+      #4338ca
+    );
+  box-shadow:
+    0 9px 22px rgba(67, 56, 202, 0.18);
+}
+
+.agentic-message-actions {
+  gap: 7px;
+}
+
+.agentic-action {
+  border-color: rgba(79, 70, 229, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  color: #4338ca;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.agentic-action:hover {
+  border-color: rgba(79, 70, 229, 0.4);
+  background: #ffffff;
+  color: #3730a3;
+  box-shadow: 0 6px 16px rgba(67, 56, 202, 0.08);
+}
+
+/* ---------------------------------------------------------
+   Typing indicator
+   --------------------------------------------------------- */
+
+.agentic-typing span {
+  background: #6366f1;
+}
+
+/* ---------------------------------------------------------
+   Suggested prompts
+   --------------------------------------------------------- */
+
+.agentic-ai-prompts {
+  gap: 8px;
+  padding: 16px 24px 0;
+  background: #fbfcfe;
+}
+
+.agentic-ai-prompt {
+  min-height: 40px;
+  border-color: rgba(15, 23, 42, 0.10);
+  border-radius: 12px;
+  padding: 8px 13px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #344054;
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.025);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.agentic-ai-prompt:hover,
+.agentic-ai-prompt:focus-visible {
+  border-color: rgba(79, 70, 229, 0.32);
+  background: #ffffff;
+  color: #4338ca;
+  box-shadow:
+    0 7px 18px rgba(67, 56, 202, 0.075);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.agentic-ai-prompt:active {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------
+   Composer
+   --------------------------------------------------------- */
+
+.agentic-ai-composer {
+  gap: 9px;
+  padding: 16px 24px 20px;
+  background: #fbfcfe;
+}
+
+.agentic-ai-input-wrap {
+  min-height: 52px;
+  border-color: rgba(15, 23, 42, 0.11);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 3px 12px rgba(15, 23, 42, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.agentic-ai-input-wrap:focus-within {
+  border-color: rgba(79, 70, 229, 0.38);
+  box-shadow:
+    0 0 0 4px rgba(79, 70, 229, 0.07),
+    0 7px 20px rgba(15, 23, 42, 0.045);
+}
+
+#agentic-ai-input {
+  min-height: 50px;
+  padding: 13px 15px;
+  font-size: 0.94rem;
+}
+
+#agentic-ai-send {
+  min-width: 86px;
+  min-height: 52px;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      145deg,
+      #4f46e5,
+      #4338ca
+    );
+  box-shadow:
+    0 9px 22px rgba(67, 56, 202, 0.18);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#agentic-ai-send:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      145deg,
+      #4338ca,
+      #3730a3
+    );
+  box-shadow:
+    0 12px 26px rgba(67, 56, 202, 0.22);
+  transform: translateY(-2px);
+}
+
+#agentic-ai-send:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------
+   Footer
+   --------------------------------------------------------- */
+
+.agentic-ai-footer {
+  padding: 0 24px 20px;
+  color: #98a2b3;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+   --------------------------------------------------------- */
+
+.dark .agentic-ai-panel {
+  border-color: rgba(255, 255, 255, 0.09);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 20, 32, 0.98),
+      rgba(15, 15, 25, 0.98)
+    );
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.30),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.dark .agentic-ai-topbar {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(20, 20, 32, 0.78);
+}
+
+.dark #agentic-ai-chat,
+.dark .agentic-ai-prompts,
+.dark .agentic-ai-composer,
+.dark .agentic-ai-footer {
+  background: #11111d;
+}
+
+.dark #agentic-ai-chat {
+  border-color: rgba(255, 255, 255, 0.05);
+  background:
+    radial-gradient(
+      circle at 92% 4%,
+      rgba(99, 102, 241, 0.10),
+      transparent 28%
+    ),
+    #11111d;
+}
+
+.dark .agentic-ai-brand-name {
+  color: #f9fafb;
+}
+
+.dark .agentic-ai-brand-subtitle {
+  color: #98a2b3;
+}
+
+.dark .agentic-ai-status-wrap {
+  color: #6ee7b7;
+}
+
+.dark .agentic-ai-voice {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  color: #e5e7eb;
+}
+
+.dark .agentic-ai-voice:hover {
+  border-color: rgba(129, 140, 248, 0.38);
+  background: rgba(129, 140, 248, 0.09);
+  color: #c7d2fe;
+}
+
+.dark .agentic-ai-clear:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+}
+
+.dark .agentic-message-bubble {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(30, 30, 44, 0.92);
+  color: #e5e7eb;
+}
+
+.dark .agentic-message-user .agentic-message-bubble {
+  background:
+    linear-gradient(
+      145deg,
+      #6366f1,
+      #4f46e5
+    );
+  color: #ffffff;
+}
+
+.dark .agentic-action,
+.dark .agentic-ai-prompt {
+  border-color: rgba(129, 140, 248, 0.18);
+  background: rgba(30, 30, 44, 0.82);
+  color: #c7d2fe;
+}
+
+.dark .agentic-action:hover,
+.dark .agentic-ai-prompt:hover,
+.dark .agentic-ai-prompt:focus-visible {
+  border-color: rgba(129, 140, 248, 0.42);
+  background: rgba(39, 39, 58, 0.95);
+  color: #e0e7ff;
+}
+
+.dark .agentic-ai-input-wrap {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(30, 30, 44, 0.92);
+}
+
+.dark .agentic-ai-input-wrap:focus-within {
+  border-color: rgba(129, 140, 248, 0.42);
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.10),
+    0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.dark #agentic-ai-input {
+  color: #f9fafb;
+}
+
+.dark #agentic-ai-input::placeholder {
+  color: #7f8494;
+}
+
+.dark #agentic-ai-send {
+  background:
+    linear-gradient(
+      145deg,
+      #6366f1,
+      #4f46e5
+    );
+}
+
+.dark #agentic-ai-send:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      145deg,
+      #818cf8,
+      #6366f1
+    );
+}
+
+/* ---------------------------------------------------------
+   Mobile refinement
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .agentic-ai-panel {
+    border-radius: 23px;
+  }
+
+  .agentic-ai-topbar {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .agentic-ai-brand {
+    gap: 10px;
+  }
+
+  .agentic-ai-avatar {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 12px;
+  }
+
+  .agentic-ai-brand-name {
+    font-size: 0.94rem;
+  }
+
+  .agentic-ai-brand-subtitle {
+    font-size: 0.76rem;
+  }
+
+  .agentic-ai-status-wrap {
+    gap: 6px;
+  }
+
+  .agentic-ai-status-wrap > #agentic-ai-status {
+    display: none;
+  }
+
+  #agentic-ai-chat {
+    min-height: 320px;
+    height: 55vh;
+    padding: 18px 14px;
+  }
+
+  .agentic-message {
+    max-width: 94%;
+    margin-bottom: 17px;
+  }
+
+  .agentic-message-bubble {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .agentic-ai-prompts {
+    padding: 13px 14px 0;
+    gap: 7px;
+  }
+
+  .agentic-ai-prompt {
+    min-height: 38px;
+    padding: 7px 11px;
+    font-size: 0.76rem;
+  }
+
+  .agentic-ai-composer {
+    padding: 13px 14px 17px;
+  }
+
+  .agentic-ai-input-wrap {
+    min-height: 50px;
+  }
+
+  #agentic-ai-input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  #agentic-ai-send {
+    min-width: 72px;
+    min-height: 50px;
+    padding: 0 14px;
+  }
+
+  .agentic-ai-footer {
+    padding: 0 14px 17px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .agentic-message,
+  .agentic-ai-prompt,
+  .agentic-ai-send,
+  .agentic-ai-voice,
+  .agentic-action {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes joefelAiMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   R20-B — JOEFEL AI LANDING EXPERIENCE
+   Reference-inspired visual direction.
+   CSS-only presentation layer.
+   Existing AI behavior and R19 navigation preserved.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   AI section atmosphere
+   --------------------------------------------------------- */
+
+#agentic-ai {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(251, 146, 60, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 88% 78%,
+      rgba(245, 158, 11, 0.08),
+      transparent 28%
+    );
+}
+
+#agentic-ai::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -220px;
+  right: -180px;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(251, 146, 60, 0.14),
+      rgba(245, 158, 11, 0.025)
+    );
+  pointer-events: none;
+}
+
+#agentic-ai::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  bottom: -180px;
+  left: -150px;
+  border-radius: 50%;
+  background: rgba(251, 146, 60, 0.055);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   Main shell
+   --------------------------------------------------------- */
+
+.agentic-ai-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+}
+
+/* ---------------------------------------------------------
+   Editorial heading
+   --------------------------------------------------------- */
+
+.agentic-ai-heading {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 34px;
+}
+
+.agentic-ai-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+  padding: 7px 11px;
+  border: 1px solid rgba(234, 88, 12, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 247, 237, 0.82);
+  color: #c2410c;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow:
+    0 5px 18px rgba(194, 65, 12, 0.05);
+}
+
+.agentic-ai-eyebrow::before {
+  content: "✦";
+  color: #f97316;
+  font-size: 0.8rem;
+}
+
+.agentic-ai-title {
+  max-width: 760px;
+  margin-bottom: 14px;
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.agentic-ai-title span {
+  background:
+    linear-gradient(
+      120deg,
+      #ea580c 0%,
+      #f97316 48%,
+      #f59e0b 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.agentic-ai-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #667085;
+  font-size: clamp(0.92rem, 1.5vw, 1.04rem);
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------------------
+   Floating reference-inspired cards
+   --------------------------------------------------------- */
+
+.agentic-ai-shell::before,
+.agentic-ai-shell::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(234, 88, 12, 0.10);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 247, 237, 0.78)
+    );
+  box-shadow:
+    0 18px 45px rgba(124, 45, 18, 0.07);
+}
+
+/*
+ * Decorative cards deliberately remain subtle.
+ * They reinforce the reference composition without
+ * competing with the actual assistant.
+ */
+.agentic-ai-shell::before {
+  content: "13+  Projects";
+  top: 145px;
+  left: -42px;
+  padding: 13px 17px;
+  color: #9a3412;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transform: rotate(-5deg);
+}
+
+.agentic-ai-shell::after {
+  content: "AI  •  Web  •  E-Commerce";
+  right: -46px;
+  bottom: 125px;
+  padding: 13px 17px;
+  color: #9a3412;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transform: rotate(5deg);
+}
+
+/* ---------------------------------------------------------
+   Assistant panel becomes the hero object
+   --------------------------------------------------------- */
+
+.agentic-ai-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  border: 1px solid rgba(124, 45, 18, 0.09);
+  border-radius: 30px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.985),
+      rgba(255, 252, 248, 0.98)
+    );
+  box-shadow:
+    0 38px 90px rgba(124, 45, 18, 0.10),
+    0 12px 30px rgba(15, 23, 42, 0.055);
+}
+
+.agentic-ai-panel::before {
+  height: 4px;
+  border-radius: 30px 30px 0 0;
+  background:
+    linear-gradient(
+      90deg,
+      #ea580c 0%,
+      #f97316 42%,
+      #f59e0b 75%,
+      rgba(245, 158, 11, 0) 100%
+    );
+}
+
+/* ---------------------------------------------------------
+   Assistant identity bar
+   --------------------------------------------------------- */
+
+.agentic-ai-topbar {
+  min-height: 88px;
+  padding: 19px 23px;
+  border-bottom: 1px solid rgba(124, 45, 18, 0.07);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 250, 245, 0.82)
+    );
+}
+
+.agentic-ai-avatar {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 15px;
+  background:
+    linear-gradient(
+      145deg,
+      #c2410c,
+      #ea580c 50%,
+      #f59e0b
+    );
+  box-shadow:
+    0 12px 26px rgba(234, 88, 12, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.agentic-ai-brand-name {
+  color: #1f2937;
+  letter-spacing: -0.025em;
+}
+
+.agentic-ai-brand-subtitle {
+  color: #98a2b3;
+}
+
+/* ---------------------------------------------------------
+   Status
+   --------------------------------------------------------- */
+
+.agentic-ai-status-wrap {
+  color: #667085;
+}
+
+.agentic-ai-status-dot {
+  background: #22c55e;
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.09),
+    0 0 12px rgba(34, 197, 94, 0.20);
+}
+
+/* ---------------------------------------------------------
+   Utility controls
+   --------------------------------------------------------- */
+
+.agentic-ai-voice {
+  border-color: rgba(124, 45, 18, 0.11);
+  background: rgba(255, 255, 255, 0.92);
+  color: #667085;
+}
+
+.agentic-ai-voice:hover {
+  border-color: rgba(234, 88, 12, 0.28);
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.agentic-ai-clear {
+  color: #98a2b3;
+}
+
+.agentic-ai-clear:hover {
+  background: rgba(234, 88, 12, 0.055);
+  color: #c2410c;
+}
+
+/* ---------------------------------------------------------
+   Conversation surface
+   --------------------------------------------------------- */
+
+#agentic-ai-chat {
+  min-height: 370px;
+  background:
+    radial-gradient(
+      circle at 96% 0%,
+      rgba(251, 146, 60, 0.08),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(245, 158, 11, 0.045),
+      transparent 24%
+    ),
+    #fffdfa;
+}
+
+.agentic-message {
+  animation: joefelAiLandingIn 0.25s ease both;
+}
+
+.agentic-message-bubble {
+  border-color: rgba(124, 45, 18, 0.075);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 8px 22px rgba(124, 45, 18, 0.035),
+    0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.agentic-message-user .agentic-message-bubble {
+  background:
+    linear-gradient(
+      145deg,
+      #ea580c,
+      #f97316
+    );
+  box-shadow:
+    0 10px 25px rgba(234, 88, 12, 0.18);
+}
+
+/* ---------------------------------------------------------
+   Action buttons
+   --------------------------------------------------------- */
+
+.agentic-action {
+  border-color: rgba(234, 88, 12, 0.17);
+  background: rgba(255, 247, 237, 0.72);
+  color: #c2410c;
+}
+
+.agentic-action:hover {
+  border-color: rgba(234, 88, 12, 0.34);
+  background: #fff7ed;
+  color: #9a3412;
+  box-shadow:
+    0 7px 18px rgba(234, 88, 12, 0.07);
+}
+
+.agentic-typing span {
+  background: #f97316;
+}
+
+/* ---------------------------------------------------------
+   Suggested questions
+   --------------------------------------------------------- */
+
+.agentic-ai-prompts {
+  background: #fffdfa;
+}
+
+.agentic-ai-prompt {
+  border-color: rgba(124, 45, 18, 0.10);
+  background: rgba(255, 255, 255, 0.90);
+  color: #475467;
+  box-shadow:
+    0 4px 12px rgba(124, 45, 18, 0.025);
+}
+
+.agentic-ai-prompt:hover,
+.agentic-ai-prompt:focus-visible {
+  border-color: rgba(234, 88, 12, 0.30);
+  background: #fff7ed;
+  color: #c2410c;
+  box-shadow:
+    0 8px 20px rgba(234, 88, 12, 0.075);
+}
+
+/* ---------------------------------------------------------
+   Composer
+   --------------------------------------------------------- */
+
+.agentic-ai-composer {
+  background: #fffdfa;
+}
+
+.agentic-ai-input-wrap {
+  border-color: rgba(124, 45, 18, 0.11);
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.agentic-ai-input-wrap:focus-within {
+  border-color: rgba(234, 88, 12, 0.38);
+  box-shadow:
+    0 0 0 4px rgba(234, 88, 12, 0.065),
+    0 8px 22px rgba(124, 45, 18, 0.045);
+}
+
+#agentic-ai-send {
+  background:
+    linear-gradient(
+      145deg,
+      #ea580c,
+      #f97316 55%,
+      #f59e0b
+    );
+  box-shadow:
+    0 10px 24px rgba(234, 88, 12, 0.20);
+}
+
+#agentic-ai-send:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      145deg,
+      #c2410c,
+      #ea580c 55%,
+      #f97316
+    );
+  box-shadow:
+    0 13px 28px rgba(234, 88, 12, 0.24);
+}
+
+/* ---------------------------------------------------------
+   Footer
+   --------------------------------------------------------- */
+
+.agentic-ai-footer {
+  background: #fffdfa;
+  color: #98a2b3;
+}
+
+/* ---------------------------------------------------------
+   Dark mode
+   --------------------------------------------------------- */
+
+.dark #agentic-ai {
+  background:
+    radial-gradient(
+      circle at 10% 18%,
+      rgba(234, 88, 12, 0.08),
+      transparent 30%
+    ),
+    #11111d;
+}
+
+.dark .agentic-ai-eyebrow {
+  border-color: rgba(251, 146, 60, 0.16);
+  background: rgba(67, 20, 7, 0.32);
+  color: #fdba74;
+}
+
+.dark .agentic-ai-title span {
+  background:
+    linear-gradient(
+      120deg,
+      #fb923c,
+      #fdba74,
+      #fbbf24
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .agentic-ai-description {
+  color: #98a2b3;
+}
+
+.dark .agentic-ai-shell::before,
+.dark .agentic-ai-shell::after {
+  border-color: rgba(251, 146, 60, 0.12);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(35, 25, 22, 0.94),
+      rgba(45, 25, 16, 0.84)
+    );
+  color: #fdba74;
+}
+
+.dark .agentic-ai-panel {
+  border-color: rgba(251, 146, 60, 0.10);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24, 20, 24, 0.99),
+      rgba(18, 17, 25, 0.99)
+    );
+  box-shadow:
+    0 38px 90px rgba(0, 0, 0, 0.34),
+    0 12px 30px rgba(0, 0, 0, 0.20);
+}
+
+.dark .agentic-ai-panel::before {
+  background:
+    linear-gradient(
+      90deg,
+      #ea580c,
+      #f97316,
+      #f59e0b,
+      rgba(245, 158, 11, 0)
+    );
+}
+
+.dark .agentic-ai-topbar {
+  border-color: rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 25, 27, 0.98),
+      rgba(22, 20, 25, 0.90)
+    );
+}
+
+.dark .agentic-ai-brand-name {
+  color: #f9fafb;
+}
+
+.dark .agentic-ai-brand-subtitle,
+.dark .agentic-ai-status-wrap {
+  color: #98a2b3;
+}
+
+.dark .agentic-ai-voice {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.045);
+  color: #d0d5dd;
+}
+
+.dark .agentic-ai-voice:hover {
+  border-color: rgba(251, 146, 60, 0.34);
+  background: rgba(124, 45, 18, 0.16);
+  color: #fdba74;
+}
+
+.dark #agentic-ai-chat,
+.dark .agentic-ai-prompts,
+.dark .agentic-ai-composer,
+.dark .agentic-ai-footer {
+  background: #121119;
+}
+
+.dark #agentic-ai-chat {
+  background:
+    radial-gradient(
+      circle at 96% 0%,
+      rgba(234, 88, 12, 0.09),
+      transparent 25%
+    ),
+    #121119;
+}
+
+.dark .agentic-message-bubble {
+  border-color: rgba(255, 255, 255, 0.075);
+  background: rgba(31, 28, 38, 0.94);
+  color: #e5e7eb;
+}
+
+.dark .agentic-message-user .agentic-message-bubble {
+  background:
+    linear-gradient(
+      145deg,
+      #ea580c,
+      #f97316
+    );
+}
+
+.dark .agentic-action,
+.dark .agentic-ai-prompt {
+  border-color: rgba(251, 146, 60, 0.17);
+  background: rgba(45, 29, 23, 0.72);
+  color: #fdba74;
+}
+
+.dark .agentic-action:hover,
+.dark .agentic-ai-prompt:hover,
+.dark .agentic-ai-prompt:focus-visible {
+  border-color: rgba(251, 146, 60, 0.38);
+  background: rgba(67, 35, 21, 0.92);
+  color: #fed7aa;
+}
+
+.dark .agentic-ai-input-wrap {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(31, 28, 38, 0.94);
+}
+
+.dark .agentic-ai-input-wrap:focus-within {
+  border-color: rgba(251, 146, 60, 0.40);
+  box-shadow:
+    0 0 0 4px rgba(234, 88, 12, 0.10),
+    0 8px 22px rgba(0, 0, 0, 0.20);
+}
+
+.dark #agentic-ai-input {
+  color: #f9fafb;
+}
+
+.dark #agentic-ai-send {
+  background:
+    linear-gradient(
+      145deg,
+      #ea580c,
+      #f97316,
+      #f59e0b
+    );
+}
+
+/* ---------------------------------------------------------
+   Mobile
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .agentic-ai-shell::before {
+    left: -26px;
+    top: 118px;
+    transform: rotate(-4deg) scale(0.88);
+  }
+
+  .agentic-ai-shell::after {
+    right: -30px;
+    bottom: 105px;
+    transform: rotate(4deg) scale(0.84);
+  }
+
+  .agentic-ai-heading {
+    margin-bottom: 27px;
+  }
+
+  .agentic-ai-title {
+    font-size: clamp(2.25rem, 11vw, 3.35rem);
+    line-height: 1;
+  }
+
+  .agentic-ai-description {
+    padding: 0 8px;
+    font-size: 0.9rem;
+  }
+
+  .agentic-ai-panel {
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .agentic-ai-shell::before,
+  .agentic-ai-shell::after {
+    opacity: 0.75;
+    font-size: 0.6rem;
+  }
+
+  .agentic-ai-shell::before {
+    left: -35px;
+    top: 105px;
+  }
+
+  .agentic-ai-shell::after {
+    right: -39px;
+    bottom: 95px;
+  }
+
+  .agentic-ai-eyebrow {
+    font-size: 0.6rem;
+    padding: 6px 9px;
+  }
+
+  .agentic-ai-topbar {
+    padding: 16px;
+  }
+
+  #agentic-ai-chat {
+    min-height: 320px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .agentic-message {
+    animation: none !important;
+  }
+}
+
+@keyframes joefelAiLandingIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   R20-C — JOEFEL AI AVATAR INTEGRATION
+   Uses the supplied Joefel avatar image directly.
+   No AI behavior or navigation changes.
+   ========================================================= */
+
+.agentic-ai-avatar {
+  overflow: hidden;
+  position: relative;
+
+  background-image: url("../assets/joefel-ai-girl-avatar.jpg");
+  background-size: cover;
+  background-position: center 24%;
+  background-repeat: no-repeat;
+
+  font-size: 0;
+  line-height: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.16),
+    0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+.agentic-ai-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.10),
+      rgba(255, 255, 255, 0)
+    );
+}
+
+.dark .agentic-ai-avatar {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.28),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 640px) {
+  .agentic-ai-avatar {
+    background-position: center 23%;
+  }
+}

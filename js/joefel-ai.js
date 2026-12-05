@@ -770,6 +770,29 @@
 
 
 
+    /*
+     * Explicit navigation to Beyond Code / Books.
+     *
+     * Supports normal navigation phrases plus small typo tolerance:
+     * beyond code, beyondcode, beyond cod, boyend code, books section.
+     */
+    if (
+      /(?:open|show|go to|take me to|navigate to|bring me to|jump to|view)\s+(?:the\s+)?(?:beyond\s*code|boyend\s*code|books?\s+section)/.test(
+        q
+      ) ||
+      /(?:beyond\s*code|boyend\s*code|beyond\s+cod|books?\s+section)/.test(
+        q
+      )
+    ) {
+      return {
+        text: "Opening Beyond Code.",
+        actions: [
+          { label: "Open Beyond Code", action: "books" }
+        ]
+      };
+    }
+
+
     if (
 
       /prometheus|prometheus market|market|ecommerce|e-commerce|inventory|order management/.test(
@@ -1094,6 +1117,24 @@
       return;
     }
 
+    if (action === "books") {
+
+      const section = document.querySelector("#books");
+
+      section?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      window.setTimeout(() => {
+        document.querySelector("#agentic-ai-input")?.focus();
+      }, 500);
+
+      return;
+
+    }
+
+
     if (action === "projects") {
 
       const section = document.querySelector("#projects");
@@ -1308,7 +1349,9 @@
 
 
       const navigationAction = Array.isArray(result.actions)
-        ? result.actions.find((item) => item?.action === "ai")
+        ? result.actions.find((item) =>
+            ["ai", "books"].includes(item?.action)
+          )
         : null;
 
       if (navigationAction) {
@@ -1403,14 +1446,30 @@
     const speak = () => {
       const utterance = new SpeechSynthesisUtterance(spokenText);
 
+      /*
+       * Soft female assistant presentation.
+       *
+       * Android/Chrome exposes a generic English United States
+       * voice on this device, so use that voice explicitly and
+       * keep the delivery slightly slower with a gentle pitch.
+       */
       utterance.lang = "en-US";
-      utterance.rate = 0.95;
-      utterance.pitch = 1;
+      utterance.rate = 0.92;
+      utterance.pitch = 1.08;
       utterance.volume = 1;
 
       const voices = synth.getVoices();
 
+      /*
+       * Use the English United States voice exposed by Android/Chrome.
+       * The device provides the actual voice characteristics; the
+       * assistant presentation is tuned above for a soft female style.
+       */
       const preferredVoice =
+        voices.find((voice) =>
+          /^en-US$/i.test(voice.lang) &&
+          /English United States/i.test(voice.name)
+        ) ||
         voices.find((voice) => /^en-US$/i.test(voice.lang)) ||
         voices.find((voice) => /^en-/i.test(voice.lang)) ||
         voices.find((voice) => /English/i.test(voice.name));
