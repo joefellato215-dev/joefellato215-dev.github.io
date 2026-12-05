@@ -1318,6 +1318,11 @@
 
   let voiceEnabled = true;
 
+  const isFacebookBrowser = () =>
+    /FBAN|FBAV|FB_IAB|FB4A|FBIOS/i.test(
+      navigator.userAgent || ""
+    );
+
   const updateVoiceControl = () => {
     if (!voiceButton || !voiceLabel) {
       return;
@@ -1325,20 +1330,35 @@
 
     voiceButton.setAttribute("aria-pressed", String(voiceEnabled));
 
+    const facebookBrowser = isFacebookBrowser();
+
     voiceButton.setAttribute(
       "aria-label",
-      voiceEnabled
-        ? "Turn voice output off"
-        : "Turn voice output on"
+      facebookBrowser
+        ? "Voice works best in Chrome"
+        : voiceEnabled
+          ? "Turn voice output off"
+          : "Turn voice output on"
     );
 
-    voiceLabel.textContent = voiceEnabled
-      ? "Voice On"
-      : "Voice Off";
+    voiceLabel.textContent = facebookBrowser
+      ? "Voice: Chrome recommended"
+      : voiceEnabled
+        ? "Voice On"
+        : "Voice Off";
   };
 
   const speakAnswer = (text) => {
     if (!voiceEnabled) {
+      return;
+    }
+
+    if (isFacebookBrowser()) {
+      if (status) {
+        status.textContent =
+          "Voice works best in Chrome. Open this portfolio in Chrome for spoken answers.";
+      }
+
       return;
     }
 
@@ -1468,6 +1488,11 @@
   });
 
   updateVoiceControl();
+
+  if (isFacebookBrowser() && status) {
+    status.textContent =
+      "Voice works best in Chrome. Open this portfolio in Chrome for spoken answers.";
+  }
 
 
   form?.addEventListener("submit", (event) => {
