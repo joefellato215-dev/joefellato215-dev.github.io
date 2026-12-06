@@ -1620,3 +1620,24 @@ body {
   }
 }
 
+/* =========================================================
+   R22 — CONTACT FORM CONTRAST FIX
+   Keep the white form card readable inside the dark contact section.
+   ========================================================= */
+
+#contact .rounded-3xl > .mb-8 > p:first-child {
+  color: var(--editorial-ink) !important;
+}
+
+#contact .rounded-3xl > .mb-8 > p:last-child {
+  color: var(--editorial-muted) !important;
+}
+
+.dark #contact .rounded-3xl > .mb-8 > p:first-child {
+  color: var(--editorial-paper) !important;
+}
+
+.dark #contact .rounded-3xl > .mb-8 > p:last-child {
+  color: rgba(244, 239, 231, .66) !important;
+}
+
