@@ -1621,23 +1621,21 @@ body {
 }
 
 /* =========================================================
-   R22 — CONTACT FORM CONTRAST FIX
-   Keep the white form card readable inside the dark contact section.
+   R23 — CONTACT FORM TEXT CONTRAST
+   Target only the heading and supporting copy inside the
+   white contact form card.
    ========================================================= */
 
-#contact .rounded-3xl > .mb-8 > p:first-child {
-  color: var(--editorial-ink) !important;
+#contact #contact-form {
+  color: var(--editorial-ink);
 }
 
-#contact .rounded-3xl > .mb-8 > p:last-child {
-  color: var(--editorial-muted) !important;
+#contact .rounded-3xl.bg-white > div.mb-8 > p.text-gray-950 {
+  color: #111827 !important;
+  opacity: 1 !important;
 }
 
-.dark #contact .rounded-3xl > .mb-8 > p:first-child {
-  color: var(--editorial-paper) !important;
+#contact .rounded-3xl.bg-white > div.mb-8 > p.text-gray-500 {
+  color: #6b7280 !important;
+  opacity: 1 !important;
 }
-
-.dark #contact .rounded-3xl > .mb-8 > p:last-child {
-  color: rgba(244, 239, 231, .66) !important;
-}
-
