@@ -15,7 +15,7 @@
     rel="stylesheet"
   >
 
-  
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -2241,6 +2241,861 @@ The CV content itself is NOT changed here.
 }
 </style>
 
+<style id="cv-navy-gold-reference-design">
+
+/* =========================================================
+   CV NAVY / WHITE / GOLD REFERENCE DESIGN
+   Content-preserving visual redesign
+   ========================================================= */
+
+#resume-preview {
+  --cv-navy: #071d3a;
+  --cv-navy-deep: #04152b;
+  --cv-blue: #123f70;
+  --cv-gold: #c99a3a;
+  --cv-gold-soft: #e0b75a;
+  --cv-white: #ffffff;
+  --cv-paper: #f7f8fa;
+  --cv-text: #172033;
+  --cv-muted: #667085;
+  --cv-line: #d8dee7;
+
+  background: var(--cv-white) !important;
+  color: var(--cv-text) !important;
+  border: 0 !important;
+  box-shadow: 0 18px 45px rgba(4, 21, 43, .12) !important;
+  overflow: hidden !important;
+}
+
+/* Main CV surface */
+
+#resume-preview .cv-sidebar {
+  background:
+    linear-gradient(
+      160deg,
+      var(--cv-navy-deep) 0%,
+      var(--cv-navy) 55%,
+      #0b3158 100%
+    ) !important;
+  color: var(--cv-white) !important;
+  border: 0 !important;
+}
+
+#resume-preview .cv-sidebar * {
+  color: inherit;
+}
+
+#resume-preview .cv-sidebar a {
+  color: #ffffff !important;
+}
+
+/* Sidebar section headings */
+
+#resume-preview .cv-sidebar .cv-section-title,
+#resume-preview .cv-sidebar h2,
+#resume-preview .cv-sidebar h3 {
+  color: #ffffff !important;
+  border-color: var(--cv-gold) !important;
+  letter-spacing: .055em;
+}
+
+#resume-preview .cv-sidebar .cv-section-title::after {
+  background: var(--cv-gold) !important;
+}
+
+/* Gold sidebar separators */
+
+#resume-preview .cv-sidebar hr,
+#resume-preview .cv-sidebar .cv-divider {
+  border-color: rgba(201,154,58,.55) !important;
+  background: rgba(201,154,58,.55) !important;
+}
+
+/* Sidebar photo */
+
+#resume-preview .cv-sidebar img {
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 0 4px rgba(201,154,58,.9),
+    0 12px 28px rgba(0,0,0,.25) !important;
+}
+
+/* Sidebar labels / metadata */
+
+#resume-preview .cv-sidebar .text-gray-500,
+#resume-preview .cv-sidebar .text-gray-600,
+#resume-preview .cv-sidebar .text-gray-700 {
+  color: rgba(255,255,255,.78) !important;
+}
+
+/* Gold bullets / markers */
+
+#resume-preview .cv-sidebar li::marker {
+  color: var(--cv-gold) !important;
+}
+
+#resume-preview .cv-sidebar svg {
+  color: var(--cv-gold) !important;
+  stroke: currentColor;
+}
+
+/* Main content */
+
+#resume-preview .cv-main,
+#resume-preview .cv-content,
+#resume-preview .cv-body {
+  background: var(--cv-white) !important;
+  color: var(--cv-text) !important;
+}
+
+/* Name / title */
+
+#resume-preview .cv-header {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #ffffff 72%,
+      #f4f6f9 100%
+    ) !important;
+  border-bottom: 3px solid var(--cv-gold) !important;
+}
+
+#resume-preview .cv-header h1,
+#resume-preview .cv-header .cv-name {
+  color: var(--cv-navy) !important;
+  font-weight: 900 !important;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+#resume-preview .cv-header .cv-title,
+#resume-preview .cv-header .cv-role {
+  color: #526174 !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* Main section headings */
+
+#resume-preview .cv-main .cv-section-title,
+#resume-preview .cv-content .cv-section-title,
+#resume-preview .cv-body .cv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cv-navy) !important;
+  font-weight: 850 !important;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+#resume-preview .cv-main .cv-section-title::before,
+#resume-preview .cv-content .cv-section-title::before,
+#resume-preview .cv-body .cv-section-title::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  flex: 0 0 5px;
+  background: var(--cv-gold);
+}
+
+/* Section rules */
+
+#resume-preview .cv-main .cv-section-title::after,
+#resume-preview .cv-content .cv-section-title::after,
+#resume-preview .cv-body .cv-section-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--cv-line);
+}
+
+/* Main body text */
+
+#resume-preview .cv-main p,
+#resume-preview .cv-content p,
+#resume-preview .cv-body p {
+  color: #364152;
+}
+
+/* Project / experience titles */
+
+#resume-preview .cv-main h3,
+#resume-preview .cv-content h3,
+#resume-preview .cv-body h3 {
+  color: var(--cv-navy) !important;
+  font-weight: 800 !important;
+}
+
+/* Project category labels */
+
+#resume-preview .cv-main .text-sm,
+#resume-preview .cv-content .text-sm,
+#resume-preview .cv-body .text-sm {
+  color: #6b7280;
+}
+
+/* Gold accents inside project cards */
+
+#resume-preview .cv-main .cv-project,
+#resume-preview .cv-content .cv-project,
+#resume-preview .cv-body .cv-project {
+  border-left: 3px solid var(--cv-gold) !important;
+}
+
+/* Generic cards */
+
+#resume-preview .cv-main .cv-card,
+#resume-preview .cv-content .cv-card,
+#resume-preview .cv-body .cv-card {
+  background: #ffffff !important;
+  border-color: var(--cv-line) !important;
+  box-shadow: 0 5px 16px rgba(7,29,58,.055) !important;
+}
+
+/* Links */
+
+#resume-preview a {
+  color: var(--cv-blue);
+}
+
+#resume-preview .cv-sidebar a {
+  color: #ffffff !important;
+}
+
+/* Footer */
+
+#resume-preview > footer,
+#resume-preview .cv-footer {
+  background: var(--cv-navy) !important;
+  color: rgba(255,255,255,.82) !important;
+  border-top: 3px solid var(--cv-gold) !important;
+}
+
+/* Keep preview professional and compact */
+
+#resume-preview .cv-section {
+  margin-bottom: 22px;
+}
+
+#resume-preview .cv-section-title {
+  margin-bottom: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+  #resume-preview .cv-sidebar {
+    background:
+      linear-gradient(
+        145deg,
+        var(--cv-navy-deep),
+        var(--cv-navy)
+      ) !important;
+  }
+
+  #resume-preview .cv-header h1,
+  #resume-preview .cv-header .cv-name {
+    font-size: clamp(24px, 7vw, 36px) !important;
+  }
+
+  #resume-preview .cv-header .cv-title,
+  #resume-preview .cv-header .cv-role {
+    letter-spacing: .09em;
+  }
+
+  #resume-preview .cv-section-title {
+    font-size: 14px !important;
+  }
+}
+
+</style>
+
+
+<style id="cv-professional-polish-v1">
+
+/* =========================================================
+   CV PROFESSIONAL POLISH V1
+   Clean editorial / corporate navy-white-gold system
+   ========================================================= */
+
+#resume-preview {
+  --pro-navy: #071d3a;
+  --pro-navy-2: #0c2d52;
+  --pro-gold: #c99a3a;
+  --pro-gold-dark: #a97922;
+  --pro-ink: #172033;
+  --pro-muted: #667085;
+  --pro-line: #d9dee7;
+  --pro-soft: #f5f7fa;
+  --pro-white: #ffffff;
+
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+
+  background: var(--pro-white) !important;
+  color: var(--pro-ink) !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  box-shadow:
+    0 18px 45px rgba(7,29,58,.12) !important;
+
+  overflow: hidden !important;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif !important;
+
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+#resume-preview .cv-header-grid {
+  display: grid !important;
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 28px !important;
+
+  padding: 30px 34px 26px !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #ffffff 72%,
+      #f3f6fa 100%
+    ) !important;
+
+  border-bottom: 4px solid var(--pro-gold) !important;
+}
+
+/* Photo area */
+
+#resume-preview #preview-photo-wrap {
+  width: 122px !important;
+  height: 122px !important;
+  margin: 0 auto !important;
+
+  border-radius: 50% !important;
+
+  border: 4px solid #ffffff !important;
+
+  box-shadow:
+    0 0 0 2px var(--pro-gold),
+    0 10px 24px rgba(7,29,58,.16) !important;
+
+  overflow: hidden !important;
+
+  background: #eef2f6 !important;
+}
+
+#resume-preview #preview-photo-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center !important;
+
+  display: block !important;
+}
+
+/* Header typography */
+
+#resume-preview .cv-header-grid h1,
+#resume-preview .cv-header-grid .cv-name {
+  margin: 0 !important;
+
+  color: var(--pro-navy) !important;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+
+  font-size: clamp(28px, 5vw, 43px) !important;
+
+  line-height: .98 !important;
+
+  font-weight: 900 !important;
+
+  letter-spacing: -.035em !important;
+
+  text-transform: uppercase !important;
+}
+
+#resume-preview .cv-header-grid .cv-title,
+#resume-preview .cv-header-grid .cv-role {
+  margin-top: 9px !important;
+
+  color: #536275 !important;
+
+  font-size: 11px !important;
+
+  line-height: 1.3 !important;
+
+  font-weight: 700 !important;
+
+  letter-spacing: .18em !important;
+
+  text-transform: uppercase !important;
+}
+
+/* Header contact/meta text */
+
+#resume-preview .cv-header-grid p,
+#resume-preview .cv-header-grid span {
+  color: #59677a;
+}
+
+/* ---------------------------------------------------------
+   TWO-COLUMN BODY
+   --------------------------------------------------------- */
+
+#resume-preview .cv-body {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(190px, 30%)
+    minmax(0, 70%) !important;
+
+  align-items: stretch !important;
+
+  padding: 0 !important;
+
+  background: var(--pro-white) !important;
+}
+
+/* ---------------------------------------------------------
+   LEFT SIDEBAR
+   --------------------------------------------------------- */
+
+#resume-preview .cv-body > .cv-sidebar {
+  width: 100% !important;
+  min-width: 0 !important;
+
+  padding: 28px 22px 30px !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--pro-navy) 0%,
+      #082748 58%,
+      #0b3157 100%
+    ) !important;
+
+  color: #ffffff !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  box-shadow: none !important;
+
+  overflow: hidden !important;
+}
+
+/* Sidebar universal text */
+
+#resume-preview .cv-body > .cv-sidebar,
+#resume-preview .cv-body > .cv-sidebar p,
+#resume-preview .cv-body > .cv-sidebar li,
+#resume-preview .cv-body > .cv-sidebar span,
+#resume-preview .cv-body > .cv-sidebar strong,
+#resume-preview .cv-body > .cv-sidebar b {
+  color: rgba(255,255,255,.90) !important;
+}
+
+/* Sidebar links */
+
+#resume-preview .cv-body > .cv-sidebar a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+/* Sidebar headings */
+
+#resume-preview .cv-body > .cv-sidebar h2,
+#resume-preview .cv-body > .cv-sidebar h3,
+#resume-preview .cv-body > .cv-sidebar .cv-section-title,
+#resume-preview .cv-body > .cv-sidebar .section-title {
+  margin-top: 22px !important;
+  margin-bottom: 10px !important;
+
+  color: #ffffff !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.2 !important;
+
+  font-weight: 850 !important;
+
+  letter-spacing: .12em !important;
+
+  text-transform: uppercase !important;
+}
+
+/* Gold heading accent */
+
+#resume-preview .cv-body > .cv-sidebar h2::after,
+#resume-preview .cv-body > .cv-sidebar h3::after,
+#resume-preview .cv-body > .cv-sidebar .cv-section-title::after,
+#resume-preview .cv-body > .cv-sidebar .section-title::after {
+  content: "";
+
+  display: block;
+
+  width: 42px;
+  height: 2px;
+
+  margin-top: 7px;
+
+  background: var(--pro-gold) !important;
+}
+
+/* Sidebar lists */
+
+#resume-preview .cv-body > .cv-sidebar ul,
+#resume-preview .cv-body > .cv-sidebar ol {
+  margin: 0 !important;
+  padding-left: 0 !important;
+
+  list-style: none !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar li {
+  position: relative;
+
+  margin: 0 0 7px !important;
+  padding-left: 13px !important;
+
+  font-size: 8.5px !important;
+  line-height: 1.42 !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar li::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: .62em;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--pro-gold) !important;
+}
+
+/* Sidebar separators */
+
+#resume-preview .cv-body > .cv-sidebar hr,
+#resume-preview .cv-body > .cv-sidebar .cv-divider {
+  margin: 17px 0 !important;
+
+  border: 0 !important;
+
+  border-top: 1px solid rgba(255,255,255,.16) !important;
+
+  background: transparent !important;
+}
+
+/* Sidebar contact */
+
+#resume-preview .cv-body > .cv-sidebar [class*="contact"],
+#resume-preview .cv-body > .cv-sidebar [class*="email"],
+#resume-preview .cv-body > .cv-sidebar [class*="location"] {
+  font-size: 8px !important;
+  line-height: 1.45 !important;
+}
+
+/* Gold sidebar icons */
+
+#resume-preview .cv-body > .cv-sidebar svg {
+  color: var(--pro-gold) !important;
+  stroke: currentColor !important;
+}
+
+/* ---------------------------------------------------------
+   MAIN CONTENT
+   --------------------------------------------------------- */
+
+#resume-preview .cv-body > .cv-sidebar ~ * {
+  min-width: 0 !important;
+
+  padding:
+    28px 32px 34px !important;
+
+  background: #ffffff !important;
+
+  color: var(--pro-ink) !important;
+}
+
+/* Main section spacing */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-section {
+  margin-bottom: 22px !important;
+}
+
+/* Main section headings */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-section-title,
+#resume-preview .cv-body > .cv-sidebar ~ * h2,
+#resume-preview .cv-body > .cv-sidebar ~ * h3 {
+  color: var(--pro-navy) !important;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+
+  font-weight: 850 !important;
+
+  letter-spacing: .055em !important;
+
+  text-transform: uppercase !important;
+}
+
+/* Clean section title treatment */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-section-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+
+  margin: 0 0 12px !important;
+
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-section-title::before {
+  content: "";
+
+  width: 5px;
+  height: 19px;
+
+  flex: 0 0 5px;
+
+  background: var(--pro-gold) !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-section-title::after {
+  content: "";
+
+  height: 1px;
+
+  flex: 1;
+
+  background: var(--pro-line) !important;
+}
+
+/* Main paragraphs */
+
+#resume-preview .cv-body > .cv-sidebar ~ * p {
+  margin-top: 0 !important;
+  margin-bottom: 9px !important;
+
+  color: #364152 !important;
+
+  font-size: 9px !important;
+  line-height: 1.52 !important;
+}
+
+/* Project / experience title */
+
+#resume-preview .cv-body > .cv-sidebar ~ * h3 {
+  margin-bottom: 3px !important;
+
+  font-size: 10.5px !important;
+  line-height: 1.25 !important;
+}
+
+/* Muted project labels */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .text-sm {
+  color: #657286 !important;
+
+  font-size: 7.5px !important;
+}
+
+/* Main lists */
+
+#resume-preview .cv-body > .cv-sidebar ~ * ul {
+  margin-top: 6px !important;
+  padding-left: 17px !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar ~ * li {
+  color: #364152 !important;
+
+  font-size: 8.5px !important;
+  line-height: 1.45 !important;
+
+  margin-bottom: 4px !important;
+}
+
+#resume-preview .cv-body > .cv-sidebar ~ * li::marker {
+  color: var(--pro-gold) !important;
+}
+
+/* Project/card surfaces */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-card,
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-project {
+  margin-bottom: 12px !important;
+
+  padding: 0 0 12px !important;
+
+  background: transparent !important;
+
+  border: 0 !important;
+  border-bottom: 1px solid var(--pro-line) !important;
+
+  border-radius: 0 !important;
+
+  box-shadow: none !important;
+}
+
+/* Final card shouldn't have heavy divider */
+
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-card:last-child,
+#resume-preview .cv-body > .cv-sidebar ~ * .cv-project:last-child {
+  border-bottom-color: transparent !important;
+}
+
+/* ---------------------------------------------------------
+   GOLD EMPHASIS
+   --------------------------------------------------------- */
+
+#resume-preview strong,
+#resume-preview b {
+  color: inherit;
+}
+
+#resume-preview .cv-body > .cv-sidebar ~ * strong,
+#resume-preview .cv-body > .cv-sidebar ~ * b {
+  color: var(--pro-navy) !important;
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+
+#resume-preview .cv-footer,
+#resume-preview > footer {
+  padding: 10px 24px !important;
+
+  background: var(--pro-navy) !important;
+
+  color: rgba(255,255,255,.72) !important;
+
+  border-top: 2px solid var(--pro-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+
+  #resume-preview {
+    max-width: 100%;
+
+    box-shadow:
+      0 10px 28px rgba(7,29,58,.10) !important;
+  }
+
+  #resume-preview .cv-header-grid {
+    grid-template-columns: 88px minmax(0,1fr) !important;
+
+    gap: 16px !important;
+
+    padding: 22px 18px 20px !important;
+  }
+
+  #resume-preview #preview-photo-wrap {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  #resume-preview .cv-header-grid h1,
+  #resume-preview .cv-header-grid .cv-name {
+    font-size: clamp(21px, 7vw, 31px) !important;
+  }
+
+  #resume-preview .cv-header-grid .cv-title,
+  #resume-preview .cv-header-grid .cv-role {
+    font-size: 8px !important;
+    letter-spacing: .10em !important;
+  }
+
+  #resume-preview .cv-body {
+    grid-template-columns: 1fr !important;
+  }
+
+  #resume-preview .cv-body > .cv-sidebar {
+    padding: 22px 18px !important;
+  }
+
+  #resume-preview .cv-body > .cv-sidebar ~ * {
+    padding: 24px 18px 28px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   PRINT / PDF
+   --------------------------------------------------------- */
+
+@media print {
+
+  #resume-preview {
+    max-width: none !important;
+
+    box-shadow: none !important;
+
+    border: 0 !important;
+  }
+
+  #resume-preview .cv-header-grid {
+    padding: 24px 28px 22px !important;
+  }
+
+  #resume-preview .cv-body {
+    grid-template-columns:
+      30% 70% !important;
+  }
+
+  #resume-preview .cv-body > .cv-sidebar {
+    padding: 24px 19px 26px !important;
+  }
+
+  #resume-preview .cv-body > .cv-sidebar ~ * {
+    padding: 24px 28px 28px !important;
+  }
+
+  #resume-preview .cv-card,
+  #resume-preview .cv-project {
+    break-inside: avoid !important;
+  }
+}
+
+</style>
+
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900">
@@ -3565,8 +4420,7 @@ The CV content itself is NOT changed here.
 
 
         </div>
-
-      </section>
+</section>
 
 
       <!-- DOWNLOAD / SUBMIT -->
