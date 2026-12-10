@@ -19,15 +19,15 @@ PAGE_W, PAGE_H = A4
 # Palette
 # ---------------------------------------------------------
 
-CREAM = colors.HexColor("#F8F4EE")
-DARK = colors.HexColor("#1B0D08")
-ORANGE = colors.HexColor("#F39A3D")
-TEXT = colors.HexColor("#241812")
-MUTED = colors.HexColor("#6F6259")
-WHITE = colors.HexColor("#FFFDFC")
-SIDEBAR_TEXT = colors.HexColor("#F8F4EE")
-SIDEBAR_MUTED = colors.HexColor("#CFC2B9")
-RULE = colors.HexColor("#D9CEC4")
+CREAM = colors.HexColor("#FFFFFF")
+DARK = colors.HexColor("#071D3A")
+ORANGE = colors.HexColor("#C99A3A")
+TEXT = colors.HexColor("#172033")
+MUTED = colors.HexColor("#667085")
+WHITE = colors.HexColor("#FFFFFF")
+SIDEBAR_TEXT = colors.HexColor("#FFFFFF")
+SIDEBAR_MUTED = colors.HexColor("#D8DEE7")
+RULE = colors.HexColor("#D9DEE7")
 
 # ---------------------------------------------------------
 # Layout
