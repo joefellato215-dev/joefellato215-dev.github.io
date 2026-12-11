@@ -1639,3 +1639,1281 @@ body {
   color: #6b7280 !important;
   opacity: 1 !important;
 }
+
+/* =========================================================
+   PHASE 16-H — PROFESSIONAL HERO FINAL
+   Single authoritative hero image treatment.
+   Clean cascade; no duplicate visual overrides.
+   ========================================================= */
+
+#home > div:first-child > div:first-child {
+  width: 100% !important;
+  right: 0 !important;
+}
+
+#home > div:first-child > div:first-child img {
+  width: 100%;
+  height: 100%;
+  opacity: 1 !important;
+  object-position: 64% center !important;
+  filter: saturate(.88) contrast(1.04) brightness(.94) !important;
+}
+
+/* Remove the original inline gradient layers. */
+#home > div:first-child > div:first-child > div.absolute.inset-0 {
+  display: none !important;
+}
+
+/* Controlled editorial overlay:
+   strongest behind the typography, progressively lighter
+   across the photography. */
+#home > div:first-child > div:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8,8,8,.94) 0%,
+      rgba(8,8,8,.78) 25%,
+      rgba(8,8,8,.42) 48%,
+      rgba(8,8,8,.10) 72%,
+      rgba(8,8,8,.02) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8,8,8,.48) 0%,
+      rgba(8,8,8,.04) 55%,
+      rgba(8,8,8,.18) 100%
+    );
+  pointer-events: none;
+}
+
+#home > div:first-child > .relative.z-10 {
+  z-index: 10 !important;
+}
+
+@media (max-width: 640px) {
+  #home > div:first-child > div:first-child img {
+    object-position: 64% center !important;
+    filter: saturate(.86) contrast(1.04) brightness(.90) !important;
+  }
+
+  #home > div:first-child > div:first-child::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8,8,8,.92) 0%,
+        rgba(8,8,8,.68) 42%,
+        rgba(8,8,8,.18) 78%,
+        rgba(8,8,8,.04) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(8,8,8,.42) 0%,
+        rgba(8,8,8,.04) 60%,
+        rgba(8,8,8,.16) 100%
+      );
+  }
+}
+
+/* =========================================================
+   PHASE 17-A — PROFESSIONAL DESIGN SYSTEM
+   Editorial / navy / white / gold reconciliation.
+   Visual system only.
+   Preserve existing structure and behavior.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. GLOBAL DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+  --portfolio-ink: #080808;
+  --portfolio-ink-soft: #111111;
+  --portfolio-paper: #ffffff;
+  --portfolio-paper-soft: #f7f7f5;
+  --portfolio-gold: #fbbf24;
+  --portfolio-gold-soft: #f59e0b;
+  --portfolio-text: #171717;
+  --portfolio-muted: #64748b;
+  --portfolio-border: rgba(15, 23, 42, 0.10);
+  --portfolio-dark-border: rgba(255, 255, 255, 0.10);
+}
+
+/* ---------------------------------------------------------
+   2. CONSISTENT INTERACTION LANGUAGE
+   --------------------------------------------------------- */
+
+#projects a,
+#contact a,
+#contact button,
+#home a {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+#projects a:hover,
+#contact a:hover,
+#contact button:hover,
+#home a:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------
+   3. GOLD AS THE PRIMARY ACCENT
+   --------------------------------------------------------- */
+
+.text-indigo-600,
+.text-indigo-500 {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+.dark .text-indigo-400,
+.dark .text-indigo-300 {
+  color: var(--portfolio-gold) !important;
+}
+
+.bg-indigo-600 {
+  background-color: var(--portfolio-gold) !important;
+  color: #080808 !important;
+}
+
+.border-indigo-600 {
+  border-color: var(--portfolio-gold) !important;
+}
+
+.bg-indigo-500 {
+  background-color: var(--portfolio-gold-soft) !important;
+  color: #080808 !important;
+}
+
+/* ---------------------------------------------------------
+   4. ABOUT / CONTENT HEADINGS
+   --------------------------------------------------------- */
+
+#about h2,
+#skills h2,
+#services h2,
+#process h2,
+#credibility h2,
+#projects h2,
+#contact h2 {
+  letter-spacing: -0.025em;
+}
+
+#about > div:first-child,
+#skills > div:first-child,
+#services > div:first-child,
+#process > div:first-child,
+#credibility > div:first-child,
+#projects > div:first-child,
+#contact > div:first-child {
+  max-width: 72rem;
+}
+
+/* ---------------------------------------------------------
+   5. CONSISTENT CARD LANGUAGE
+   --------------------------------------------------------- */
+
+#about .rounded-3xl,
+#skills .rounded-3xl,
+#services .rounded-3xl,
+#process .rounded-3xl,
+#credibility .rounded-3xl,
+#projects article {
+  border-radius: 1.25rem;
+}
+
+#about .shadow-sm,
+#skills .shadow-sm,
+#services .shadow-sm,
+#process .shadow-sm,
+#credibility .shadow-sm {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ---------------------------------------------------------
+   6. REDUCE LEGACY INDIGO CARD SIGNALS
+   --------------------------------------------------------- */
+
+#about .bg-indigo-600,
+#skills .bg-indigo-600,
+#services .bg-indigo-600,
+#process .bg-indigo-600,
+#credibility .bg-indigo-600 {
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------
+   7. DARK SECTION CONSISTENCY
+   --------------------------------------------------------- */
+
+#home,
+#philosophy,
+#civic-perspective,
+#agentic-ai {
+  --section-accent: var(--portfolio-gold);
+}
+
+#philosophy,
+#civic-perspective {
+  color: #ffffff;
+}
+
+#philosophy .text-indigo-400,
+#civic-perspective .text-indigo-400 {
+  color: var(--portfolio-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   8. PROJECT SECTION
+   --------------------------------------------------------- */
+
+#projects article {
+  overflow: hidden;
+}
+
+#projects article h3 {
+  letter-spacing: -0.02em;
+}
+
+#projects article a {
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   9. CONTACT FORM
+   --------------------------------------------------------- */
+
+#contact input,
+#contact textarea {
+  border-radius: 0.75rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  outline: none;
+  border-color: rgba(245, 158, 11, 0.72);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+/* ---------------------------------------------------------
+   10. MOBILE RHYTHM
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+  #about,
+  #skills,
+  #services,
+  #process,
+  #credibility,
+  #projects,
+  #contact {
+    scroll-margin-top: 5rem;
+  }
+
+  #about h2,
+  #skills h2,
+  #services h2,
+  #process h2,
+  #credibility h2,
+  #projects h2,
+  #contact h2 {
+    letter-spacing: -0.02em;
+  }
+
+  #projects article {
+    border-radius: 1rem;
+  }
+}
+
+/* =========================================================
+   PHASE 17-B — PROFESSIONAL PROJECTS RECONCILIATION
+   Case-study hierarchy for Selected Work.
+   Keeps existing project markup and content intact.
+   ========================================================= */
+
+#projects {
+  position: relative;
+}
+
+#projects > div {
+  position: relative;
+}
+
+/* ---------------------------------------------------------
+   Section heading
+   --------------------------------------------------------- */
+
+#projects > div > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#projects > div > div:first-child > h2 {
+  max-width: 12ch;
+}
+
+#projects > div > div:first-child > p:last-child {
+  max-width: 48rem;
+}
+
+/* ---------------------------------------------------------
+   Project cards
+   --------------------------------------------------------- */
+
+#projects article {
+  position: relative;
+  border-color: var(--portfolio-border) !important;
+  border-radius: 1.5rem !important;
+  box-shadow:
+    0 12px 40px rgba(15, 23, 42, 0.05) !important;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease !important;
+}
+
+#projects article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.26) !important;
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.10) !important;
+}
+
+/* Dark mode card treatment */
+.dark #projects article {
+  border-color: var(--portfolio-dark-border) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.025)
+    ) !important;
+  box-shadow:
+    0 18px 55px rgba(0,0,0,.18) !important;
+}
+
+.dark #projects article:hover {
+  border-color: rgba(251, 191, 36, 0.24) !important;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.28) !important;
+}
+
+/* ---------------------------------------------------------
+   Featured Prometheus card
+   --------------------------------------------------------- */
+
+#projects article.lg\:col-span-2 {
+  border-color: rgba(251, 191, 36, 0.16) !important;
+}
+
+#projects article.lg\:col-span-2 > div:first-child {
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(251,191,36,.14),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #111111 0%,
+      #090909 55%,
+      #050505 100%
+    ) !important;
+}
+
+#projects article.lg\:col-span-2 > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(251,191,36,.06),
+      transparent 42%,
+      rgba(255,255,255,.02)
+    );
+  pointer-events: none;
+}
+
+#projects article.lg\:col-span-2
+  .prometheus-project-logo-shell {
+  border-color: rgba(251,191,36,.16) !important;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.08),
+      rgba(255,255,255,.025)
+    ) !important;
+}
+
+/* ---------------------------------------------------------
+   Visual labels / status
+   --------------------------------------------------------- */
+
+#projects .project-visual-label {
+  position: relative;
+  z-index: 4;
+  color: rgba(255,255,255,.72) !important;
+}
+
+#projects .project-visual-label-dot {
+  background-color: var(--portfolio-gold) !important;
+}
+
+#projects .oculus-project-status {
+  border-color: rgba(251,191,36,.22) !important;
+  background: rgba(251,191,36,.10) !important;
+  color: var(--portfolio-gold) !important;
+}
+
+#projects .oculus-project-status-dot {
+  background-color: var(--portfolio-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   Technology pills
+   --------------------------------------------------------- */
+
+#projects .project-tech {
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(15,23,42,.035);
+  color: #475569;
+  border-radius: 999px;
+  padding: .38rem .72rem;
+  font-size: .72rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+#projects .project-tech:hover {
+  border-color: rgba(245,158,11,.30);
+  background: rgba(245,158,11,.07);
+  color: #92400e;
+}
+
+.dark #projects .project-tech {
+  border-color: rgba(255,255,255,.10);
+  background: rgba(255,255,255,.045);
+  color: rgba(255,255,255,.70);
+}
+
+.dark #projects .project-tech:hover {
+  border-color: rgba(251,191,36,.28);
+  background: rgba(251,191,36,.08);
+  color: var(--portfolio-gold);
+}
+
+/* ---------------------------------------------------------
+   Project links
+   --------------------------------------------------------- */
+
+#projects article a {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease !important;
+}
+
+#projects article a:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------
+   Supporting project visuals
+   --------------------------------------------------------- */
+
+#projects article:not(.lg\:col-span-2) img {
+  transition:
+    transform 650ms cubic-bezier(.2,.7,.2,1),
+    filter 300ms ease !important;
+}
+
+#projects article:not(.lg\:col-span-2):hover img {
+  filter: saturate(1.04) contrast(1.02);
+}
+
+/* Oculus visual frame */
+#projects .oculus-project-logo-shell {
+  border-color: rgba(251,191,36,.14) !important;
+}
+
+#projects .oculus-project-visual-character {
+  border-color: rgba(251,191,36,.12) !important;
+}
+
+/* ---------------------------------------------------------
+   Responsive refinement
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  #projects {
+    scroll-margin-top: 5rem;
+  }
+
+  #projects > div > div:first-child {
+    margin-bottom: 2.75rem;
+  }
+
+  #projects article {
+    border-radius: 1.25rem !important;
+  }
+
+  #projects article.lg\:col-span-2
+    > div:first-child {
+    min-height: 280px;
+  }
+
+  #projects article.lg\:col-span-2
+    > div:last-child {
+    padding: 1.5rem;
+  }
+
+  #projects article:not(.lg\:col-span-2)
+    > div:last-child {
+    padding: 1.5rem;
+  }
+
+  #projects article h3 {
+    letter-spacing: -.02em;
+  }
+}
+
+/* =========================================================
+   PHASE 17-C — ABOUT / CAPABILITIES / SERVICES
+   Professional editorial reconciliation.
+   Keeps existing content and component structure intact.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   ABOUT
+   --------------------------------------------------------- */
+
+#about {
+  position: relative;
+  border-top-color: var(--portfolio-border) !important;
+}
+
+#about > .absolute.inset-0 > div {
+  background-color: transparent !important;
+  opacity: 1;
+}
+
+#about > .absolute.inset-0 > div:first-child {
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, .08) 0%,
+    transparent 68%
+  ) !important;
+}
+
+#about > .absolute.inset-0 > div:last-child {
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, .06) 0%,
+    transparent 70%
+  ) !important;
+}
+
+#about > div.relative > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#about > div.relative > div:first-child > h2 span {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#about > div.relative > div:first-child > p:last-child {
+  max-width: 42rem;
+}
+
+#about .rounded-3xl {
+  border-color: var(--portfolio-border) !important;
+}
+
+#about .shadow-xl {
+  box-shadow: 0 18px 55px rgba(15, 23, 42, .07) !important;
+}
+
+.dark #about {
+  background: #080808 !important;
+  border-top-color: var(--portfolio-dark-border) !important;
+}
+
+.dark #about .shadow-xl {
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .22) !important;
+}
+
+#about .bg-amber-600,
+#about .bg-amber-500 {
+  background: var(--portfolio-gold) !important;
+  color: #080808 !important;
+}
+
+#about .shadow-amber-500\/20 {
+  box-shadow: 0 10px 28px rgba(245, 158, 11, .18) !important;
+}
+
+#about .text-amber-300,
+#about .text-amber-400,
+#about .text-amber-500,
+#about .text-amber-600 {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#about .text-amber-400 {
+  color: var(--portfolio-gold) !important;
+}
+
+#about .border-amber-500\/10,
+#about .border-amber-500\/15 {
+  border-color: rgba(245, 158, 11, .12) !important;
+}
+
+/* ---------------------------------------------------------
+   SKILLS / CAPABILITIES
+   --------------------------------------------------------- */
+
+#skills {
+  position: relative;
+}
+
+#skills > div {
+  position: relative;
+}
+
+#skills > div > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#skills > div > div:first-child > h2 {
+  max-width: 12ch;
+}
+
+#skills > div > div:first-child > p:last-child {
+  max-width: 44rem;
+}
+
+#skills article {
+  border-color: var(--portfolio-border) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, .045) !important;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease !important;
+}
+
+#skills article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, .22) !important;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, .09) !important;
+}
+
+.dark #skills article {
+  border-color: var(--portfolio-dark-border) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.025)
+    ) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.16) !important;
+}
+
+.dark #skills article:hover {
+  border-color: rgba(251,191,36,.22) !important;
+  box-shadow: 0 26px 65px rgba(0,0,0,.24) !important;
+}
+
+#skills article .text-amber-500 {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#skills article .bg-amber-500\/10 {
+  background: rgba(245,158,11,.08) !important;
+}
+
+#skills article .border-amber-500\/10 {
+  border-color: rgba(245,158,11,.12) !important;
+}
+
+#skills article .text-amber-500.font-bold {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#skills > div > div:last-child {
+  border-color: rgba(245,158,11,.12) !important;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(245,158,11,.055),
+      rgba(15,23,42,.018)
+    ) !important;
+}
+
+.dark #skills > div > div:last-child {
+  border-color: rgba(251,191,36,.14) !important;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(251,191,36,.07),
+      rgba(255,255,255,.025)
+    ) !important;
+}
+
+#skills > div > div:last-child .text-amber-600,
+#skills > div > div:last-child .text-amber-300 {
+  color: var(--portfolio-gold) !important;
+}
+
+#skills > div > div:last-child .bg-amber-500 {
+  background: var(--portfolio-gold) !important;
+}
+
+/* Existing skill-pill component:
+   authoritative visual treatment without changing markup. */
+
+#skills .skill-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(15,23,42,.10) !important;
+  background: rgba(15,23,42,.035) !important;
+  padding: .42rem .72rem;
+  font-size: .72rem;
+  line-height: 1;
+  font-weight: 600;
+  color: #475569 !important;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+#skills .skill-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245,158,11,.28) !important;
+  background: rgba(245,158,11,.06) !important;
+  color: #92400e !important;
+}
+
+.dark #skills .skill-pill {
+  border-color: rgba(255,255,255,.10) !important;
+  background: rgba(255,255,255,.045) !important;
+  color: rgba(255,255,255,.72) !important;
+}
+
+.dark #skills .skill-pill:hover {
+  border-color: rgba(251,191,36,.26) !important;
+  background: rgba(251,191,36,.07) !important;
+  color: var(--portfolio-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   SERVICES
+   --------------------------------------------------------- */
+
+#services {
+  position: relative;
+}
+
+#services > div {
+  position: relative;
+}
+
+#services > div > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#services > div > div:first-child > h2 {
+  max-width: 14ch;
+}
+
+#services > div > div:first-child > p:last-child {
+  max-width: 48rem;
+}
+
+#services .service-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 1.5rem;
+  background: var(--portfolio-paper);
+  padding: 1.5rem;
+  box-shadow: 0 12px 40px rgba(15,23,42,.045);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+#services .service-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(245,158,11,0),
+    rgba(245,158,11,.72),
+    rgba(245,158,11,0)
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+#services .service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245,158,11,.22);
+  box-shadow: 0 24px 55px rgba(15,23,42,.09);
+}
+
+#services .service-card:hover::after {
+  opacity: 1;
+}
+
+#services .service-icon {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245,158,11,.16);
+  border-radius: .9rem;
+  background: rgba(245,158,11,.07);
+  color: #b45309;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+#services .service-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+#services .service-card:hover .service-icon {
+  transform: translateY(-2px);
+  border-color: rgba(245,158,11,.28);
+  background: rgba(245,158,11,.11);
+}
+
+#services .service-title {
+  margin-top: 1.25rem;
+  color: #171717;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+#services .service-description {
+  margin-top: .7rem;
+  color: #64748b;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+#services .services-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--portfolio-border);
+  padding-top: 1.25rem;
+}
+
+#services .services-cta a {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#services .services-cta a:hover {
+  color: #b45309 !important;
+}
+
+.dark #services .service-card {
+  border-color: var(--portfolio-dark-border);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.025)
+    );
+  box-shadow: 0 18px 55px rgba(0,0,0,.17);
+}
+
+.dark #services .service-card:hover {
+  border-color: rgba(251,191,36,.22);
+  box-shadow: 0 28px 68px rgba(0,0,0,.25);
+}
+
+.dark #services .service-icon {
+  border-color: rgba(251,191,36,.16);
+  background: rgba(251,191,36,.07);
+  color: var(--portfolio-gold);
+}
+
+.dark #services .service-card:hover .service-icon {
+  border-color: rgba(251,191,36,.28);
+  background: rgba(251,191,36,.11);
+}
+
+.dark #services .service-title {
+  color: #ffffff;
+}
+
+.dark #services .service-description {
+  color: rgba(255,255,255,.64);
+}
+
+.dark #services .services-cta {
+  border-top-color: var(--portfolio-dark-border);
+}
+
+.dark #services .services-cta a {
+  color: var(--portfolio-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  #about,
+  #skills,
+  #services {
+    scroll-margin-top: 5rem;
+  }
+
+  #about > div.relative > div:first-child,
+  #skills > div > div:first-child,
+  #services > div > div:first-child {
+    margin-bottom: 2.75rem;
+  }
+
+  #about .rounded-3xl,
+  #skills article,
+  #services .service-card {
+    border-radius: 1.25rem !important;
+  }
+
+  #about .p-8,
+  #skills article,
+  #services .service-card {
+    padding: 1.5rem;
+  }
+
+  #services .services-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   PHASE 17-D — PROCESS / CREDIBILITY / BEYOND CODE
+   Professional editorial reconciliation.
+   Existing component architecture preserved.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   PROCESS
+   --------------------------------------------------------- */
+
+#process {
+  position: relative;
+}
+
+#process > div:first-child {
+  position: relative;
+}
+
+#process > div:first-child > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#process .process-card {
+  border-color: var(--portfolio-border) !important;
+  background: var(--portfolio-paper) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 12px 40px rgba(15,23,42,.045) !important;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease !important;
+}
+
+#process .process-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245,158,11,.22) !important;
+  box-shadow: 0 24px 55px rgba(15,23,42,.09) !important;
+}
+
+#process .process-number {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+.dark #process .process-card {
+  border-color: var(--portfolio-dark-border) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.025)
+    ) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.17) !important;
+}
+
+.dark #process .process-card:hover {
+  border-color: rgba(251,191,36,.22) !important;
+  box-shadow: 0 28px 68px rgba(0,0,0,.25) !important;
+}
+
+/* ---------------------------------------------------------
+   CREDIBILITY
+   --------------------------------------------------------- */
+
+#credibility {
+  position: relative;
+}
+
+#credibility > div:first-child {
+  position: relative;
+}
+
+#credibility > div:first-child > div:first-child > p:first-child {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#credibility .credibility-panel {
+  border-color: var(--portfolio-border) !important;
+  background: var(--portfolio-paper) !important;
+  border-radius: 1.75rem !important;
+  box-shadow: 0 16px 50px rgba(15,23,42,.055) !important;
+}
+
+#credibility .credibility-item {
+  border-color: var(--portfolio-border) !important;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease !important;
+}
+
+#credibility .credibility-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245,158,11,.22) !important;
+}
+
+#credibility .credibility-mark {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+.dark #credibility .credibility-panel {
+  border-color: var(--portfolio-dark-border) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.025)
+    ) !important;
+  box-shadow: 0 22px 65px rgba(0,0,0,.22) !important;
+}
+
+.dark #credibility .credibility-item {
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+.dark #credibility .credibility-item:hover {
+  border-color: rgba(251,191,36,.22) !important;
+}
+
+/* ---------------------------------------------------------
+   BEYOND CODE / BOOKS
+   --------------------------------------------------------- */
+
+#books {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--portfolio-border);
+  background: var(--portfolio-paper-soft);
+}
+
+#books .editorial-books-grid {
+  position: relative;
+}
+
+#books .editorial-books-label {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#books .editorial-books-copy h2 span,
+#books .editorial-books-copy h2 strong {
+  color: var(--portfolio-gold-soft) !important;
+}
+
+#books .editorial-books-detail {
+  color: var(--portfolio-muted);
+}
+
+#books .editorial-books-image {
+  border-color: var(--portfolio-border) !important;
+  border-radius: 1.5rem !important;
+  overflow: hidden;
+  box-shadow: 0 18px 55px rgba(15,23,42,.10) !important;
+}
+
+#books .editorial-books-image figcaption {
+  border-color: var(--portfolio-border) !important;
+}
+
+.dark #books {
+  border-top-color: var(--portfolio-dark-border);
+  background: #080808;
+}
+
+.dark #books .editorial-books-detail {
+  color: rgba(255,255,255,.64);
+}
+
+.dark #books .editorial-books-image {
+  border-color: var(--portfolio-dark-border) !important;
+  box-shadow: 0 22px 65px rgba(0,0,0,.25) !important;
+}
+
+.dark #books .editorial-books-image figcaption {
+  border-color: var(--portfolio-dark-border) !important;
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  #process,
+  #credibility,
+  #books {
+    scroll-margin-top: 5rem;
+  }
+
+  #process .process-card,
+  #credibility .credibility-panel,
+  #books .editorial-books-image {
+    border-radius: 1.25rem !important;
+  }
+}
+
+/* =========================================================
+   PHASE 17-E — CONTACT PROFESSIONAL RECONCILIATION
+   Contact follows the portfolio editorial navy / gold system.
+   Existing form behavior and structure preserved.
+   ========================================================= */
+
+#contact {
+  position: relative;
+}
+
+#contact > div.relative {
+  position: relative;
+  z-index: 1;
+}
+
+#contact > div.absolute .bg-amber-500\/10 {
+  opacity: .75;
+}
+
+#contact .contact-cta > span {
+  color: var(--portfolio-muted) !important;
+}
+
+#contact a[href^="https://github.com"],
+#contact a[href^="https://www.facebook.com"],
+#contact a[href^="mailto:"] {
+  border-color: var(--portfolio-border) !important;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease !important;
+}
+
+#contact a[href^="https://github.com"]:hover,
+#contact a[href^="https://www.facebook.com"]:hover,
+#contact a[href^="mailto:"]:hover {
+  border-color: rgba(245,158,11,.28) !important;
+  box-shadow: 0 16px 38px rgba(15,23,42,.07) !important;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  border-color: var(--portfolio-gold-soft) !important;
+  box-shadow: 0 0 0 4px rgba(245,158,11,.10) !important;
+}
+
+#contact form button[type="submit"] {
+  background: var(--portfolio-ink) !important;
+  color: #ffffff !important;
+}
+
+#contact form button[type="submit"]:hover {
+  background: var(--portfolio-gold) !important;
+  color: var(--portfolio-ink) !important;
+}
+
+.dark #contact {
+  background: #080808 !important;
+}
+
+.dark #contact a[href^="https://github.com"],
+.dark #contact a[href^="https://www.facebook.com"],
+.dark #contact a[href^="mailto:"] {
+  border-color: var(--portfolio-dark-border) !important;
+  box-shadow: none !important;
+}
+
+.dark #contact a[href^="https://github.com"]:hover,
+.dark #contact a[href^="https://www.facebook.com"]:hover,
+.dark #contact a[href^="mailto:"]:hover {
+  border-color: rgba(251,191,36,.24) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.20) !important;
+}
+
+.dark #contact .contact-cta > span {
+  color: rgba(255,255,255,.62) !important;
+}
+
+.dark #contact input:focus,
+.dark #contact textarea:focus {
+  border-color: var(--portfolio-gold) !important;
+  box-shadow: 0 0 0 4px rgba(251,191,36,.12) !important;
+}
+
+.dark #contact form button[type="submit"]:hover {
+  background: var(--portfolio-gold) !important;
+  color: var(--portfolio-ink) !important;
+}
+
+@media (max-width: 640px) {
+  #contact {
+    scroll-margin-top: 5rem;
+  }
+}
