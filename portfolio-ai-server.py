@@ -2,6 +2,9 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 import re
+import json
+import urllib.error
+import urllib.request
 
 try:
     from openai import OpenAI
@@ -175,6 +178,12 @@ KNOWLEDGE = {
 }
 
 
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get(
+    "GEMINI_MODEL",
+    "gemini-3.8-flash",
+).strip() or "gemini-3.8-flash"
+
 OPENAI_MODEL = os.environ.get(
     "JOEFEL_AI_MODEL",
     "gpt-6.2-sol",
@@ -232,6 +241,201 @@ def _openai_sources(response):
         return []
 
     return sources
+
+
+def answer_general_with_gemini(question, history=None):
+    """
+    General-purpose Gemini provider.
+
+    The API key is read exclusively from the runtime environment.
+    It must never be stored in source control.
+    """
+    api_key = GEMINI_API_KEY
+
+    if not api_key:
+        return {
+            "available": False,
+            "message": "",
+            "intent": "general_ai",
+            "tool": "gemini",
+            "sources": [],
+        }
+
+    prompt_parts = [
+        "You are Joefel AI, a professional portfolio assistant.",
+        "Answer the user's general question clearly and accurately.",
+        "Do not invent facts about Joefel Lato or his portfolio.",
+        "Verified portfolio questions are handled by the portfolio "
+        "knowledge system before this provider.",
+        "If the question is general knowledge, answer it directly.",
+        "",
+        "User question:",
+        question.strip(),
+    ]
+
+    if history:
+        history_lines = []
+
+        for item in history[-6:]:
+            if not isinstance(item, dict):
+                continue
+
+            role = str(item.get("role", "")).strip().lower()
+            content = str(item.get("content", "")).strip()
+
+            if role in {"user", "assistant"} and content:
+                history_lines.append(f"{role}: {content}")
+
+        if history_lines:
+            prompt_parts = [
+                "Recent conversation context:",
+                *history_lines,
+                "",
+                *prompt_parts,
+            ]
+
+    payload = {
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "text": "\n".join(prompt_parts),
+                    }
+                ],
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.4,
+            "maxOutputTokens": 700,
+        },
+    }
+
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        + GEMINI_MODEL
+        + ":generateContent"
+    )
+
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            data = json.loads(
+                response.read().decode("utf-8")
+            )
+
+        candidates = data.get("candidates") or []
+
+        if not candidates:
+            print(
+                "GEMINI_RUNTIME_ERROR=NoCandidates",
+                flush=True,
+            )
+            return {
+                "available": False,
+                "message": "",
+                "intent": "general_ai",
+                "tool": "gemini",
+                "sources": [],
+            }
+
+        content = candidates[0].get("content") or {}
+        parts = content.get("parts") or []
+
+        answer = "".join(
+            str(part.get("text", ""))
+            for part in parts
+            if isinstance(part, dict) and part.get("text")
+        ).strip()
+
+        if not answer:
+            print(
+                "GEMINI_RUNTIME_ERROR=EmptyResponse",
+                flush=True,
+            )
+            return {
+                "available": False,
+                "message": "",
+                "intent": "general_ai",
+                "tool": "gemini",
+                "sources": [],
+            }
+
+        return {
+            "available": True,
+            "message": answer,
+            "intent": "general_ai",
+            "tool": "gemini",
+            "sources": [],
+        }
+
+    except urllib.error.HTTPError as exc:
+        try:
+            error_text = exc.read().decode(
+                "utf-8",
+                errors="replace",
+            )
+        except Exception:
+            error_text = ""
+
+        error_text = error_text.replace("\n", " ").strip()
+
+        error_text = re.sub(
+            r"AIza[A-Za-z0-9_-]{20,}",
+            "[REDACTED_GEMINI_KEY]",
+            error_text,
+        )
+
+        print(
+            "GEMINI_RUNTIME_ERROR=HTTP"
+            + str(exc.code)
+            + ": "
+            + error_text[:500],
+            flush=True,
+        )
+
+        return {
+            "available": False,
+            "message": "",
+            "intent": "general_ai",
+            "tool": "gemini",
+            "sources": [],
+        }
+
+    except Exception as exc:
+        error_type = type(exc).__name__
+        error_text = str(exc).replace("\n", " ").strip()
+
+        error_text = re.sub(
+            r"AIza[A-Za-z0-9_-]{20,}",
+            "[REDACTED_GEMINI_KEY]",
+            error_text,
+        )
+
+        print(
+            "GEMINI_RUNTIME_ERROR="
+            + error_type
+            + ": "
+            + error_text[:500],
+            flush=True,
+        )
+
+        return {
+            "available": False,
+            "message": "",
+            "intent": "general_ai",
+            "tool": "gemini",
+            "sources": [],
+        }
 
 
 def answer_general_with_openai(question, history=None):
@@ -804,8 +1008,19 @@ def agent(question, history=None):
             "tool": "search_portfolio",
         }
 
-    # Phase 20-K: general-purpose AI fallback.
+    # Phase 20-K-R22: Gemini free-tier general-purpose AI.
     # All verified portfolio routes above remain authoritative.
+    gemini_result = answer_general_with_gemini(question, history)
+
+    if gemini_result["available"]:
+        return {
+            "message": gemini_result["message"],
+            "intent": gemini_result["intent"],
+            "tool": gemini_result["tool"],
+            "sources": gemini_result["sources"],
+        }
+
+    # Preserve OpenAI as a future/provider fallback.
     general_result = answer_general_with_openai(question, history)
 
     if general_result["available"]:
