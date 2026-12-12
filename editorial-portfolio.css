@@ -1635,8 +1635,13 @@ body {
   opacity: 1 !important;
 }
 
-#contact .rounded-3xl.bg-white > div.mb-8 > p.text-gray-500 {
-  color: #6b7280 !important;
+#contact .rounded-3xl.bg-white > div.mb-8 > p.text-gray-600 {
+  color: #4b5563 !important;
+  opacity: 1 !important;
+}
+
+.dark #contact .rounded-3xl.bg-white > div.mb-8 > p.dark\\:text-gray-400 {
+  color: #9ca3af !important;
   opacity: 1 !important;
 }
 

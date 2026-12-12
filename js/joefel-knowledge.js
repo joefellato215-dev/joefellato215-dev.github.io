@@ -96,7 +96,43 @@ window.JOEFEL_KNOWLEDGE = Object.freeze({
         "Order management",
         "Analytics",
         "Business intelligence"
-      ]
+      ],
+      caseStudy: {
+        slug: "prometheus-market",
+        overview:
+          "A full-stack e-commerce platform focused on connecting product management, shopping, checkout, customers, inventory, orders, analytics, and business intelligence in one system.",
+        problem:
+          "Build a practical e-commerce system that brings the core customer and business workflows together instead of treating products, orders, inventory, and analytics as isolated features.",
+        approach:
+          "Develop the platform as a connected full-stack application with a responsive interface, backend workflows, persistent data, inventory management, order management, and business-oriented reporting.",
+        architecture:
+          "Products → Inventory → Orders → Customers → Analytics",
+        features: [
+          "Product management",
+          "Shopping cart",
+          "Checkout",
+          "Customer accounts",
+          "Inventory management",
+          "Order management",
+          "Analytics",
+          "Business intelligence"
+        ],
+        engineering: [
+          "Responsive web interface",
+          "Flask backend",
+          "SQLite data layer",
+          "E-commerce workflows",
+          "Inventory and order workflows",
+          "Business intelligence"
+        ],
+        learnings: [
+          "Designing connected business workflows",
+          "Building e-commerce functionality incrementally",
+          "Balancing usability with system complexity",
+          "Using analytics to understand business operations"
+        ],
+        currentStatus: "In Development"
+      }
     },
 
     {
@@ -119,7 +155,40 @@ window.JOEFEL_KNOWLEDGE = Object.freeze({
         "Customer inquiries",
         "Ordering support",
         "Responsive experience"
-      ]
+      ],
+      caseStudy: {
+        slug: "miguel-lechon",
+        overview:
+          "A mobile-first business website created to present a local lechon brand clearly while supporting product information, pricing, customer inquiries, and ordering.",
+        problem:
+          "Create a clear and responsive digital presence that helps customers understand the business, explore its offerings, and find the information they need across mobile and desktop devices.",
+        approach:
+          "Focus on mobile-first presentation, clear product information, responsive layouts, and practical customer-facing workflows.",
+        architecture:
+          "Content → Product Presentation → Customer Information → Inquiry / Ordering Support",
+        features: [
+          "Mobile-first design",
+          "Product presentation",
+          "Pricing information",
+          "Customer inquiries",
+          "Ordering support",
+          "Responsive experience"
+        ],
+        engineering: [
+          "Responsive frontend development",
+          "JavaScript interactions",
+          "Flask backend",
+          "Mobile-first layout",
+          "Customer-facing information architecture"
+        ],
+        learnings: [
+          "Designing for real business communication",
+          "Prioritizing mobile usability",
+          "Presenting product information clearly",
+          "Building practical customer-facing experiences"
+        ],
+        currentStatus: "Live & Maintained"
+      }
     },
 
     {
@@ -141,7 +210,40 @@ window.JOEFEL_KNOWLEDGE = Object.freeze({
         "Automation",
         "Intelligent tools",
         "Web-based control"
-      ]
+      ],
+      caseStudy: {
+        slug: "oculus-ai",
+        overview:
+          "A personal AI assistant project exploring voice interaction, automation, intelligent tools, and web-based control through a Python and Flask application.",
+        problem:
+          "Explore how AI-assisted interaction, voice capabilities, automation, and web interfaces can be combined into a practical personal assistant system.",
+        approach:
+          "Experiment with AI-assisted functionality, voice interaction, automation workflows, intelligent tools, and browser-based control while developing the system incrementally.",
+        architecture:
+          "User Interaction → AI Assistant → Intelligent Tools / Automation → Web Control",
+        features: [
+          "AI assistant functionality",
+          "Voice interaction",
+          "Automation",
+          "Intelligent tools",
+          "Web-based control"
+        ],
+        engineering: [
+          "Python development",
+          "Flask application architecture",
+          "JavaScript interface development",
+          "AI-assisted functionality",
+          "Voice interaction",
+          "Automation workflows"
+        ],
+        learnings: [
+          "Exploring practical AI assistant architectures",
+          "Combining AI with web interfaces",
+          "Designing voice-enabled interactions",
+          "Building automation incrementally"
+        ],
+        currentStatus: "In Development"
+      }
     },
 
     {

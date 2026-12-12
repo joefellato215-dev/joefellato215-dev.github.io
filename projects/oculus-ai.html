@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Oculus AI — project case study by Joefel M. Lato."
+    >
+
+    <title>Oculus AI — Joefel Lato</title>
+
+    <script>
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class"
+        };
+    </script>
+
+    <link rel="stylesheet" href="../editorial-portfolio.css">
+    <link rel="stylesheet" href="../css/project-case-study.css">
+</head>
+
+<body class="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+
+    <div id="case-study-app"></div>
+
+    <script src="../js/joefel-knowledge.js"></script>
+    <script src="../js/project-case-study.js"></script>
+
+</body>
+</html>
