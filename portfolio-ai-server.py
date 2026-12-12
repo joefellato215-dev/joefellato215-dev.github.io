@@ -328,7 +328,7 @@ def answer_general_with_gemini(question, history=None):
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
+        with urllib.request.urlopen(request, timeout=45) as response:
             data = json.loads(
                 response.read().decode("utf-8")
             )
