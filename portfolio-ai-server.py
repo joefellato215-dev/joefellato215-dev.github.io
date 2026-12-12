@@ -333,7 +333,25 @@ def answer_general_with_openai(question, history=None):
             "sources": _openai_sources(response),
         }
 
-    except Exception:
+    except Exception as exc:
+        error_type = type(exc).__name__
+        error_text = str(exc).replace("\\n", " ").strip()
+
+        # Never expose API credentials in logs.
+        error_text = re.sub(
+            r"sk-[A-Za-z0-9_-]{20,}",
+            "[REDACTED_OPENAI_KEY]",
+            error_text,
+        )
+
+        print(
+            "OPENAI_RUNTIME_ERROR="
+            + error_type
+            + ": "
+            + error_text[:500],
+            flush=True,
+        )
+
         return {
             "available": False,
             "message": None,
