@@ -584,6 +584,23 @@ def contains_any(text, terms):
     return any(term in text for term in terms)
 
 
+def contains_any_word(text, terms):
+    normalized_text = normalize(text)
+
+    for term in terms:
+        normalized_term = normalize(term)
+        if not normalized_term:
+            continue
+
+        if re.search(
+            r"(?<!\w)" + re.escape(normalized_term) + r"(?!\w)",
+            normalized_text,
+        ):
+            return True
+
+    return False
+
+
 def project_response(project):
     technologies = ", ".join(project["technologies"])
 
@@ -668,14 +685,41 @@ def search_portfolio(query):
         })
 
     # Phase 3.1: cross-project technology retrieval
+    portfolio_technology_context = contains_any(q, [
+        "project",
+        "projects",
+        "portfolio",
+        "work",
+        "works",
+        "technology",
+        "technologies",
+        "tech stack",
+        "uses",
+        "use",
+        "using",
+        "built with",
+        "built using",
+        "what does",
+        "which",
+    ])
+
     for project in KNOWLEDGE["projects"].values():
         for technology in project.get("technologies", []):
             normalized_technology = normalize(technology)
 
+            # Generic AI questions belong to the general AI provider.
+            # Treat AI as a portfolio technology only when explicit
+            # portfolio/project context is present.
+            if normalized_technology == "ai" and not portfolio_technology_context:
+                continue
+
             # Match the complete technology phrase to avoid
             # short-token false positives such as CSS inside
             # a query for Tailwind CSS.
-            if normalized_technology and normalized_technology in q:
+            if normalized_technology and re.search(
+                r"(?<!\w)" + re.escape(normalized_technology) + r"(?!\w)",
+                q,
+            ):
                 results.append({
                     "type": "project_technology",
                     "name": project["name"],
@@ -859,6 +903,25 @@ def agent(question, history=None):
         }
 
 
+    # Phase 20-K-R22-R38: explicit Joefel AI-project routing
+    if (
+        contains_any_word(q, ["joefel"])
+        and contains_any(q, [
+            "ai project",
+            "ai work",
+            "artificial intelligence project",
+            "artificial intelligence work",
+        ])
+    ):
+        project = find_project("oculus ai")
+
+        if project:
+            return {
+                "message": project_response(project),
+                "intent": "project_lookup",
+                "tool": "get_project",
+            }
+
     if contains_any(q, [
         "who is joefel",
         "who is joefel lato",
@@ -950,7 +1013,7 @@ def agent(question, history=None):
             "tool": "get_contact",
         }
 
-    if contains_any(q, [
+    if contains_any_word(q, [
         "hello",
         "hi",
         "hey",
@@ -1020,7 +1083,7 @@ def agent(question, history=None):
             "sources": gemini_result["sources"],
         }
 
-    # Preserve OpenAI as a future/provider fallback.
+    # Preserve OpenAI as a secondary provider fallback.
     general_result = answer_general_with_openai(question, history)
 
     if general_result["available"]:
@@ -1031,16 +1094,17 @@ def agent(question, history=None):
             "sources": general_result["sources"],
         }
 
+    # General-AI providers are unavailable in this runtime.
+    # Do not pretend that the portfolio fallback answered a
+    # general question. Keep provider state explicit.
     return {
         "message": (
-            "I can help you explore Joefel's portfolio, or answer "
-            "general questions when the web-connected AI service is "
-            "available. Try asking about Prometheus Market, Miguel "
-            "Lechon, Oculus AI, Joefel's skills, services, development "
-            "process, or contact information."
+            "I'm currently unable to reach my general AI service. "
+            "I can still answer questions about Joefel, his projects, "
+            "skills, services, and development work."
         ),
-        "intent": "fallback",
-        "tool": None,
+        "intent": "general_ai_unavailable",
+        "tool": "general_ai",
         "sources": [],
     }
 
