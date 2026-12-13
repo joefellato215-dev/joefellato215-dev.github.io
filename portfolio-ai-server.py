@@ -881,15 +881,16 @@ def agent(question, history=None):
         }
 
     # Phase 3.0: verified process tool
-    if contains_any(q, [
-        "process",
-        "how does he work",
-        "how do you work",
-        "how does joefel work",
-        "workflow",
-        "development process",
-        "how do you build",
-    ]):
+    if (
+        contains_any_word(q, ["process", "workflow"])
+        or contains_any(q, [
+            "how does he work",
+            "how do you work",
+            "how does joefel work",
+            "development process",
+            "how do you build",
+        ])
+    ):
         process = get_process()
         parts = []
 
