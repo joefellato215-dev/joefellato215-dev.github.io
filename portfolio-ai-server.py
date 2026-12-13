@@ -6,10 +6,6 @@ import json
 import urllib.error
 import urllib.request
 
-try:
-    from openai import OpenAI
-except ImportError:
-    OpenAI = None
 
 app = Flask(__name__)
 CORS(
@@ -184,63 +180,9 @@ GEMINI_MODEL = os.environ.get(
     "gemini-3.8-flash",
 ).strip() or "gemini-3.8-flash"
 
-OPENAI_MODEL = os.environ.get(
-    "JOEFEL_AI_MODEL",
-    "gpt-6.2-sol",
-).strip() or "gpt-6.2-sol"
-
-OPENAI_SYSTEM_INSTRUCTIONS = (
-    "You are Joefel AI, the general-purpose AI assistant for Joefel "
-    "Mal-ang Lato's professional portfolio. "
-    "Answer general and current questions helpfully and clearly. "
-    "Use web search when the question requires current, external, "
-    "or factual information that may have changed. "
-    "Do not invent facts about Joefel, his portfolio, projects, "
-    "education, skills, services, or contact information. "
-    "Those portfolio facts are handled by the verified portfolio "
-    "knowledge system before this general AI route. "
-    "If a question is unrelated to Joefel's portfolio, answer it "
-    "normally. "
-    "When using web search, prefer reliable and relevant sources, "
-    "and distinguish uncertainty when appropriate."
-)
 
 
-def _openai_sources(response):
-    """Extract safe source metadata from a Responses API result."""
-    sources = []
 
-    try:
-        output_items = getattr(response, "output", []) or []
-        for item in output_items:
-            if getattr(item, "type", None) != "web_search_call":
-                continue
-
-            action = getattr(item, "action", None)
-            raw_sources = getattr(action, "sources", []) or []
-
-            for source in raw_sources:
-                url = getattr(source, "url", None)
-                title = getattr(source, "title", None)
-
-                if not isinstance(url, str) or not url.startswith(
-                    ("http://", "https://")
-                ):
-                    continue
-
-                entry = {"url": url}
-                if isinstance(title, str) and title.strip():
-                    entry["title"] = title.strip()
-
-                if entry not in sources:
-                    sources.append(entry)
-
-                if len(sources) >= 8:
-                    return sources
-    except Exception:
-        return []
-
-    return sources
 
 
 def answer_general_with_gemini(question, history=None):
@@ -453,131 +395,6 @@ def answer_general_with_gemini(question, history=None):
         }
 
 
-def answer_general_with_openai(question, history=None):
-    """
-    Answer a non-portfolio question through OpenAI Responses + web search.
-
-    Returns the normal agent contract plus optional source metadata.
-    Fails closed to a local fallback when OpenAI is unavailable.
-    """
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-
-    if not api_key or OpenAI is None:
-        return {
-            "available": False,
-            "message": None,
-            "intent": "general_ai_unavailable",
-            "tool": None,
-            "sources": [],
-        }
-
-    if not isinstance(question, str) or not question.strip():
-        return {
-            "available": False,
-            "message": None,
-            "intent": "general_ai_unavailable",
-            "tool": None,
-            "sources": [],
-        }
-
-    recent_history = []
-
-    if isinstance(history, list):
-        for item in history[-6:]:
-            if not isinstance(item, dict):
-                continue
-
-            content = item.get("content", "")
-            if not isinstance(content, str):
-                continue
-
-            content = content.strip()
-            if not content:
-                continue
-
-            recent_history.append(content[:1000])
-
-    conversation_context = ""
-    if recent_history:
-        conversation_context = (
-            "\nRecent conversation context:\n"
-            + "\n".join(
-                f"- {item}" for item in recent_history
-            )
-            + "\n"
-        )
-
-    prompt = (
-        conversation_context
-        + "\nCurrent user question:\n"
-        + question.strip()
-    )
-
-    try:
-        client = OpenAI(
-            api_key=api_key,
-            timeout=25.0,
-            max_retries=1,
-        )
-
-        response = client.responses.create(
-            model=OPENAI_MODEL,
-            instructions=OPENAI_SYSTEM_INSTRUCTIONS,
-            input=prompt,
-            tools=[
-                {"type": "web_search"},
-            ],
-            include=[
-                "web_search_call.action.sources",
-            ],
-        )
-
-        answer = getattr(response, "output_text", "") or ""
-        answer = answer.strip()
-
-        if not answer:
-            return {
-                "available": False,
-                "message": None,
-                "intent": "general_ai_empty",
-                "tool": "openai_responses",
-                "sources": [],
-            }
-
-        return {
-            "available": True,
-            "message": answer,
-            "intent": "general_ai",
-            "tool": "openai_responses_web_search",
-            "sources": _openai_sources(response),
-        }
-
-    except Exception as exc:
-        error_type = type(exc).__name__
-        error_text = str(exc).replace("\\n", " ").strip()
-
-        # Never expose API credentials in logs.
-        error_text = re.sub(
-            r"sk-[A-Za-z0-9_-]{20,}",
-            "[REDACTED_OPENAI_KEY]",
-            error_text,
-        )
-
-        print(
-            "OPENAI_RUNTIME_ERROR="
-            + error_type
-            + ": "
-            + error_text[:500],
-            flush=True,
-        )
-
-        return {
-            "available": False,
-            "message": None,
-            "intent": "general_ai_error",
-            "tool": "openai_responses",
-            "sources": [],
-        }
 
 
 def normalize(text):
@@ -1099,16 +916,8 @@ def agent(question, history=None):
             "sources": gemini_result["sources"],
         }
 
-    # Preserve OpenAI as a secondary provider fallback.
-    general_result = answer_general_with_openai(question, history)
-
-    if general_result["available"]:
-        return {
-            "message": general_result["message"],
-            "intent": general_result["intent"],
-            "tool": general_result["tool"],
-            "sources": general_result["sources"],
-        }
+    # Gemini is the sole general-purpose AI provider for this runtime.
+    # If Gemini is unavailable, fail closed explicitly.
 
     # General-AI providers are unavailable in this runtime.
     # Do not pretend that the portfolio fallback answered a
