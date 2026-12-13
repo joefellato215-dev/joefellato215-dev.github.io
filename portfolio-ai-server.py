@@ -402,6 +402,14 @@ def answer_general_with_gemini(question, history=None):
             + error_text[:500],
             flush=True,
         )
+        print(
+            "GEMINI_FAILURE_CLASS=HTTPError"
+            + "|status="
+            + str(exc.code)
+            + "|model="
+            + GEMINI_MODEL,
+            flush=True,
+        )
 
         return {
             "available": False,
@@ -426,6 +434,13 @@ def answer_general_with_gemini(question, history=None):
             + error_type
             + ": "
             + error_text[:500],
+            flush=True,
+        )
+        print(
+            "GEMINI_FAILURE_CLASS="
+            + error_type
+            + "|model="
+            + GEMINI_MODEL,
             flush=True,
         )
 
