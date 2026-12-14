@@ -12,7 +12,11 @@ CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": ["https://joefellato215-dev.github.io"]
+            "origins": [
+                "https://joefellato215-dev.github.io",
+                "http://127.0.0.1:8080",
+                "http://localhost:8080",
+            ]
         }
     },
     methods=["GET", "POST", "OPTIONS"],
