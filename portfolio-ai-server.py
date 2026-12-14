@@ -180,9 +180,144 @@ GEMINI_MODEL = os.environ.get(
     "gemini-3.8-flash",
 ).strip() or "gemini-3.8-flash"
 
+TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 
 
+def search_web_with_tavily(question):
+    """
+    Retrieve fresh web information through Tavily.
 
+    Tavily is a search/retrieval layer only.
+    Gemini remains the sole general-purpose AI provider.
+    """
+    if not TAVILY_API_KEY:
+        return {
+            "available": False,
+            "results": [],
+        }
+
+    payload = {
+        "query": question.strip(),
+        "search_depth": "basic",
+        "max_results": 5,
+        "include_answer": False,
+    }
+
+    request = urllib.request.Request(
+        "https://api.tavily.com/search",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {TAVILY_API_KEY}",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            data = json.loads(
+                response.read().decode("utf-8")
+            )
+
+        raw_results = data.get("results") or []
+        results = []
+
+        for item in raw_results[:5]:
+            if not isinstance(item, dict):
+                continue
+
+            title = str(item.get("title", "")).strip()
+            url = str(item.get("url", "")).strip()
+            content = str(item.get("content", "")).strip()
+
+            if not url or not content:
+                continue
+
+            results.append({
+                "title": title,
+                "url": url,
+                "content": content[:4000],
+            })
+
+        if not results:
+            return {
+                "available": False,
+                "results": [],
+            }
+
+        return {
+            "available": True,
+            "results": results,
+        }
+
+    except urllib.error.HTTPError as exc:
+        try:
+            error_text = exc.read().decode(
+                "utf-8",
+                errors="replace",
+            )
+        except Exception:
+            error_text = ""
+
+        error_text = error_text.replace("\n", " ").strip()
+
+        print(
+            "TAVILY_RUNTIME_ERROR=HTTP"
+            + str(exc.code)
+            + ": "
+            + error_text[:500],
+            flush=True,
+        )
+
+        return {
+            "available": False,
+            "results": [],
+        }
+
+    except Exception as exc:
+        print(
+            "TAVILY_RUNTIME_ERROR="
+            + type(exc).__name__
+            + ": "
+            + str(exc).replace("\n", " ")[:500],
+            flush=True,
+        )
+
+        return {
+            "available": False,
+            "results": [],
+        }
+
+
+def should_search_web(question):
+    """
+    Decide whether a general question benefits from fresh web data.
+
+    Portfolio-specific questions are already handled before this layer.
+    """
+    q = normalize(question)
+
+    return contains_any(q, [
+        "latest",
+        "today",
+        "currently",
+        "current",
+        "recent",
+        "news",
+        "this week",
+        "this month",
+        "this year",
+        "2026",
+        "2027",
+        "what happened",
+        "what is happening",
+        "recently",
+        "newest",
+        "up to date",
+        "up-to-date",
+        "live",
+        "now",
+    ])
 
 
 def answer_general_with_gemini(question, history=None):
@@ -203,17 +338,47 @@ def answer_general_with_gemini(question, history=None):
             "sources": [],
         }
 
+    web_result = {
+        "available": False,
+        "results": [],
+    }
+
+    if should_search_web(question):
+        web_result = search_web_with_tavily(question)
+
     prompt_parts = [
         "You are Joefel AI, a professional portfolio assistant.",
         "Answer the user's general question clearly and accurately.",
         "Do not invent facts about Joefel Lato or his portfolio.",
         "Verified portfolio questions are handled by the portfolio "
         "knowledge system before this provider.",
-        "If the question is general knowledge, answer it directly.",
+        "If web research is provided below, use it as evidence for "
+        "current or time-sensitive claims.",
+        "Do not claim that you searched the web unless web research "
+        "is actually provided.",
+        "If the supplied web sources do not answer the question, "
+        "say so rather than inventing details.",
         "",
         "User question:",
         question.strip(),
     ]
+
+    if web_result["available"]:
+        prompt_parts.extend([
+            "",
+            "Web research results:",
+        ])
+
+        for index, result in enumerate(
+            web_result["results"],
+            1,
+        ):
+            prompt_parts.extend([
+                "",
+                f"Source {index}: {result['title']}",
+                f"URL: {result['url']}",
+                f"Content: {result['content']}",
+            ])
 
     if history:
         history_lines = []
@@ -312,12 +477,27 @@ def answer_general_with_gemini(question, history=None):
                 "sources": [],
             }
 
+        sources = []
+
+        for result in web_result["results"]:
+            url = result.get("url", "").strip()
+
+            if url:
+                sources.append({
+                    "title": result.get("title", "").strip(),
+                    "url": url,
+                })
+
         return {
             "available": True,
             "message": answer,
-            "intent": "general_ai",
+            "intent": (
+                "web_research"
+                if web_result["available"]
+                else "general_ai"
+            ),
             "tool": "gemini",
-            "sources": [],
+            "sources": sources,
         }
 
     except urllib.error.HTTPError as exc:
