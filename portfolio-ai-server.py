@@ -46,6 +46,28 @@ KNOWLEDGE = {
         "and continuous improvement."
     ),
 
+    "leadership": {
+        "philosophy": (
+            "Joefel approaches leadership through responsibility, "
+            "critical thinking, careful listening, accountability, "
+            "and purposeful action."
+        ),
+        "principles": [
+            "Think deeply before making decisions.",
+            "Listen carefully and seek to understand others.",
+            "Lead responsibly and remain accountable for decisions.",
+            "Treat leadership as service rather than status.",
+            "Think independently instead of simply following the crowd.",
+            "Use purpose and thoughtful judgment to guide action.",
+        ],
+        "perspective": (
+            "Joefel believes leadership is not about treating leaders "
+            "as idols. Leaders should be accountable, responsible, "
+            "willing to listen, and focused on serving people while "
+            "encouraging critical thinking and independent judgment."
+        ),
+    },
+
     "skills": [
         "HTML5",
         "CSS3",
@@ -877,6 +899,48 @@ def agent(question, history=None):
             "message": project_response(last_project),
             "intent": "project_followup",
             "tool": "project_context",
+        }
+
+    # Phase 5Y: verified leadership knowledge.
+    if (
+        contains_any_word(q, [
+            "leadership",
+            "leader",
+            "leaders",
+            "lead",
+        ])
+        or contains_any(q, [
+            "how does joefel lead",
+            "how does he lead",
+            "how do you lead",
+            "what is joefel's leadership",
+            "what is joefel leadership",
+            "what does joefel leadership",
+            "joefel leadership philosophy",
+            "joefel's leadership philosophy",
+            "leadership philosophy",
+            "leadership principles",
+        ])
+    ):
+        leadership = KNOWLEDGE["leadership"]
+
+        principles = "\n".join(
+            f"{index}. {principle}"
+            for index, principle in enumerate(
+                leadership["principles"],
+                1,
+            )
+        )
+
+        return {
+            "message": (
+                f'{leadership["philosophy"]}\n\n'
+                f'{leadership["perspective"]}\n\n'
+                "Leadership principles:\n"
+                f'{principles}'
+            ),
+            "intent": "leadership_lookup",
+            "tool": "leadership_lookup",
         }
 
     if contains_any(q, [
