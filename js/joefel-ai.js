@@ -46,10 +46,12 @@
 
 
 
+  const API_URL =
+    "https://joefel-portfolio-ai.onrender.com/api/ai/chat";
+
   const state = {
-
-    messages: []
-
+    messages: [],
+    history: []
   };
 
 
@@ -1296,77 +1298,96 @@
 
 
   async function ask(question) {
-
     const text = question.trim();
 
-
-
-    if (!text) return;
-
-
+    if (!text || send.disabled) return;
 
     if ("speechSynthesis" in window) {
-
       window.speechSynthesis.cancel();
-
     }
-
-
 
     if (status) {
-
-      status.textContent = "Ready";
-
+      status.textContent = "Thinking...";
     }
 
-
-
     input.value = "";
-
     send.disabled = true;
 
-
-
     addMessage("user", text);
-
     showTyping();
 
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: text,
+          history: state.history.slice(-6)
+        })
+      });
 
+      if (!response.ok) {
+        throw new Error(
+          "AI backend returned HTTP " + response.status
+        );
+      }
 
-    window.setTimeout(() => {
+      const data = await response.json();
+
+      if (!data.ok || !data.response) {
+        throw new Error("Invalid AI backend response.");
+      }
+
+      const answer = String(data.response).trim();
+
+      state.history.push({
+        role: "user",
+        content: text
+      });
+
+      state.history.push({
+        role: "assistant",
+        content: answer
+      });
 
       hideTyping();
 
+      addMessage("assistant", answer);
+      speakAnswer(answer);
 
-
-      const result = generateAnswer(text);
-
-      addMessage("assistant", result.text, result.actions || []);
-
-      speakAnswer(result.text);
-
-
-
-
-      const navigationAction = Array.isArray(result.actions)
-        ? result.actions.find((item) =>
-            ["ai", "books"].includes(item?.action)
-          )
-        : null;
-
-      if (navigationAction) {
-        executeAction(navigationAction.action);
+      if (status) {
+        status.textContent =
+          data.intent === "web_research"
+            ? "Web-connected"
+            : "Ready";
       }
 
+      if (typeof gtag === "function") {
+        gtag("event", "ai_message_sent", {
+          event_category: "engagement",
+          event_label: "Joefel AI"
+        });
+      }
+    } catch (error) {
+      console.error("Joefel AI error:", error);
+
+      hideTyping();
+
+      addMessage(
+        "assistant",
+        "I couldn't connect to the portfolio AI backend right now. Please try again in a moment."
+      );
+
+      if (status) {
+        status.textContent = "Connection unavailable";
+      }
+    } finally {
       send.disabled = false;
-
       input.focus();
-
-    }, 450);
-
+    }
   }
-
-
 
   const form = $("#agentic-ai-form");
 
