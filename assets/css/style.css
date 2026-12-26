@@ -4040,3 +4040,206 @@ body {
     max-width: 100vw;
   }
 }
+
+/* =========================================================
+   PHASE 14-D-R5
+   FINAL HERO VISUAL AUTHORITY
+   Sunset / clean / premium / non-futuristic
+   ========================================================= */
+
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #FFF1DE 0%,
+      #FFD9B5 27%,
+      #FFB978 58%,
+      #FF8A3D 80%,
+      #FF6A1A 100%
+    );
+  color: #050505;
+}
+
+.hero::before,
+.hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 30;
+  color: #050505;
+  text-shadow: none;
+}
+
+.hero-copy h1,
+.hero-copy .eyebrow,
+.hero-copy .hero-kicker,
+.hero-copy p,
+.hero-copy .hero-description {
+  color: #050505;
+  text-shadow: none;
+}
+
+.hero-motion-stage {
+  position: relative;
+  z-index: 20;
+  width: min(100%, 460px);
+  max-width: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  background: none;
+  overflow: visible;
+}
+
+.hero-motion-stage::before,
+.hero-motion-stage::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-motion-composition {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  isolation: isolate;
+  overflow: visible;
+  background: none;
+}
+
+.hero-motion-panel--secondary,
+.hero-motion-panel--depth,
+.hero-motion-panel--accent {
+  display: none !important;
+}
+
+.hero-motion-panel--primary {
+  position: relative !important;
+  inset: auto !important;
+  width: min(100%, 420px);
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  z-index: 10;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 0;
+  border-radius: 18px;
+  box-shadow:
+    0 30px 70px rgba(63, 24, 5, .20),
+    0 0 0 1px rgba(255, 255, 255, .65);
+}
+
+.hero-portrait-frame .hero-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  background: #FFFFFF;
+}
+
+.hero-portrait-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8%;
+  pointer-events: none;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(233, 75, 36, .18) 0%,
+      rgba(255, 106, 26, .08) 38%,
+      transparent 72%
+    );
+  filter: blur(24px);
+}
+
+.hero-portrait-frame::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-portrait-label {
+  position: absolute;
+  z-index: 5;
+  color: #050505;
+  background: rgba(255, 255, 255, .90);
+  border: 1px solid rgba(5, 5, 5, .10);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(60, 20, 5, .10);
+}
+
+.hero .button,
+.hero .btn,
+.hero .cta,
+.hero button,
+.hero .hero-cta {
+  position: relative;
+  z-index: 31;
+  color: #050505;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .hero-motion-stage {
+    width: min(100%, 430px);
+  }
+
+  .hero-motion-panel--primary {
+    width: min(100%, 390px);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-motion-stage {
+    width: min(100%, 370px);
+  }
+
+  .hero-motion-panel--primary {
+    width: min(100%, 330px);
+  }
+
+  .hero-portrait-frame {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-motion-stage {
+    width: min(100%, 340px);
+  }
+
+  .hero-motion-panel--primary {
+    width: min(100%, 300px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-frame,
+  .hero-portrait-frame .hero-portrait {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   END PHASE 14-D-R5
+   ========================================================= */
