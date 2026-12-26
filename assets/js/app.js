@@ -398,12 +398,17 @@ document.addEventListener("DOMContentLoaded", () => {
        * rather than the portrait stage progress so the large
        * background image visibly moves whenever the page scrolls.
        */
-      const heroRect = hero.getBoundingClientRect();
+      const heroTop =
+        hero.getBoundingClientRect().top +
+        window.scrollY;
+
+      const scrollDistance =
+        window.scrollY - heroTop;
 
       const backgroundY = clamp(
-        heroRect.top * 0.22,
-        -120,
-        120
+        scrollDistance * -0.18,
+        -110,
+        110
       );
 
       if (backgroundImage) {

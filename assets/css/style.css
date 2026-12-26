@@ -4282,11 +4282,11 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: .26;
+  opacity: .34;
   filter:
-    saturate(.82)
-    contrast(.96)
-    brightness(1.05);
+    saturate(.88)
+    contrast(.98)
+    brightness(1.03);
   transform: scale(var(--hero-parallax-scale));
   user-select: none;
   -webkit-user-drag: none;
@@ -4304,7 +4304,7 @@ body {
 
   .hero-parallax-bg img {
     --hero-parallax-scale: 1.10;
-    opacity: .18;
+    opacity: .24;
     transform: scale(var(--hero-parallax-scale));
   }
 }
