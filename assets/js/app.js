@@ -272,6 +272,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const composition = document.querySelector(
       ".hero-motion-composition"
     );
+    const background = document.querySelector(
+      ".hero-parallax-bg"
+    );
+    const backgroundImage = background
+      ? background.querySelector("img")
+      : null;
 
     if (!hero || !stage || !composition) {
       console.warn(
@@ -315,6 +321,12 @@ document.addEventListener("DOMContentLoaded", () => {
       Object.values(panels).forEach((panel) => {
         panel.style.transform = "none";
       });
+
+      if (backgroundImage) {
+        backgroundImage.style.transform =
+          "translate3d(0, 0, 0) scale(var(--hero-parallax-scale, 1.08))";
+      }
+
       return;
     }
 
@@ -330,6 +342,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ticking = false;
 
       if (reducedMotion.matches) {
+        if (backgroundImage) {
+          backgroundImage.style.transform =
+            "translate3d(0, 0, 0) scale(var(--hero-parallax-scale, 1.08))";
+        }
         return;
       }
 
@@ -368,6 +384,34 @@ document.addEventListener("DOMContentLoaded", () => {
        * ACCENT:
        * closest foreground layer — strongest movement
        */
+      /*
+       * Single-image background parallax.
+       *
+       * The background moves more slowly than the
+       * foreground composition so the depth effect
+       * stays subtle and editorial.
+       */
+      /*
+       * Direct page-scroll background movement.
+       *
+       * This intentionally uses the hero's viewport position
+       * rather than the portrait stage progress so the large
+       * background image visibly moves whenever the page scrolls.
+       */
+      const heroRect = hero.getBoundingClientRect();
+
+      const backgroundY = clamp(
+        heroRect.top * 0.22,
+        -120,
+        120
+      );
+
+      if (backgroundImage) {
+        backgroundImage.style.transform =
+          `translate3d(0, ${backgroundY.toFixed(2)}px, 0) ` +
+          "scale(var(--hero-parallax-scale, 1.08))";
+      }
+
       const depthY = progress * 18;
       const secondaryY = progress * -34;
       const primaryY = progress * -58;
@@ -476,6 +520,11 @@ document.addEventListener("DOMContentLoaded", () => {
               panel.style.transform = "none";
             }
           );
+
+          if (backgroundImage) {
+            backgroundImage.style.transform =
+              "translate3d(0, 0, 0) scale(var(--hero-parallax-scale, 1.08))";
+          }
         } else {
           requestUpdate();
         }
