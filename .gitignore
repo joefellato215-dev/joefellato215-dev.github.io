@@ -1,0 +1,11 @@
+# Portfolio diagnostic artifacts
+_r*.html
+*.backup.html
+
+# Local development backups
+backups/
+
+# Termux / editor noise
+*.swp
+*.swo
+.DS_Store
