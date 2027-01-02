@@ -1,0 +1,11 @@
+# Local portfolio backups
+*.bak
+*.bak-*
+*.backup
+*.old
+*.tmp
+
+# Termux / editor noise
+*.swp
+*.swo
+.DS_Store
